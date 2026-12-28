@@ -1,215 +1,103 @@
 <!doctype html>
-<html lang="de">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#10151c">
-<title>Shadowrun 6 – Würfel</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Shadowrun 6 – Charakterwürfel</title>
 <style>
-:root{color-scheme:dark;--bg:#090d12;--panel:#151c25;--panel2:#202a36;--text:#f2f5f8;--muted:#a8b3c2;--red:#e43e45;--green:#42df91;--line:#394656;--gold:#ffd166}
-*{box-sizing:border-box}
-body{margin:0;padding:10px;background:radial-gradient(ellipse at top,#202a36 0%,#090d12 65%);color:var(--text);font:14px/1.35 system-ui,-apple-system,Segoe UI,sans-serif}
-.wrap{max-width:760px;margin:auto}
-header{display:flex;align-items:center;gap:12px;padding:4px 2px 10px}
-.mark{width:48px;height:48px;object-fit:contain}
-.brand{border-left:3px solid var(--red);padding-left:12px;flex:1}
-h1{font-size:20px;line-height:1.1;margin:0;font-weight:850}
-.version{font-size:11px;color:var(--muted);margin-top:4px}
-.panel{background:linear-gradient(145deg,#1b2430,#121820);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:9px;box-shadow:0 6px 20px #0005}
-.result-panel{position:sticky;top:0;z-index:20;border:2px solid var(--red);background:#10151cf2;backdrop-filter:blur(12px)}
-.result-head,.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
-.result-head strong{font-size:14px}.muted{color:var(--muted);font-size:11px}
-.dice{display:flex;flex-wrap:wrap;gap:5px;min-height:28px}
-.die{width:30px;height:30px;display:grid;place-items:center;border:2px solid #b7c1cc;border-radius:7px;font-size:16px;font-weight:850}
-.die.success{border-color:var(--green);color:var(--green)}
-.die.one{border-color:var(--red);color:#ff9298}
-.summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px}
-.summary b{color:var(--green)}.alert{font-weight:850;margin-top:6px;font-size:12px}.alert.glitch{color:#ffd18b}.alert.critical{color:#ff9298}
-.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:9px}
-.tab{padding:9px 3px;border-radius:8px;background:#111820;border:1px solid var(--line);font-size:11px;font-weight:800;color:var(--muted)}
-.tab.active{background:#591c22;border:2px solid var(--red);color:white}
-h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.control label,.pool-values label{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
-input,select{width:100%;min-width:0;background:#0b1016;color:var(--text);border:1px solid #526174;border-radius:7px;padding:8px;font:700 14px system-ui}
-.stepper{display:flex;gap:4px;align-items:center}
-.stepper button{width:34px;flex:0 0 34px}
-.stepper input{text-align:center}
-button{border:1px solid #536174;background:#253140;color:white;border-radius:8px;padding:8px 10px;font-weight:800;cursor:pointer}
-button:active{transform:translateY(1px)}
-button.primary{background:linear-gradient(#e94b50,#a91f2b);border:2px solid #ff5961}
-.roll{width:100%;font-size:20px;padding:15px;margin:9px 0;background:linear-gradient(#e52f38,#94151d);border:2px solid #ff555d;border-radius:12px}
-.special{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px}
-.special label{display:flex;align-items:center;gap:5px;color:var(--text)}
-.special input{width:auto;accent-color:var(--red)}
-.pool-list{display:flex;flex-direction:column;gap:6px}
-.pool{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#0e151d;border:1px solid var(--line);border-radius:9px;padding:8px}
-.pool-name{font-weight:850;font-size:13px}
-.pool-formula{font-size:11px;color:var(--muted);margin-top:2px}
-.pool-values{display:flex;gap:5px;margin-top:7px}
-.pool-values>div{flex:1;min-width:0}
-.pool-values input{padding:5px 6px;font-size:12px}
-.pool-side{display:flex;flex-direction:column;align-items:end;gap:5px}
-.pool-total{font-weight:900;color:var(--gold);font-size:18px}
-.pick{font-size:11px;padding:6px 10px}
-.note{font-size:11px;color:var(--muted);margin-top:7px}
-.hidden{display:none!important}
-.history{display:flex;flex-direction:column;gap:5px}
-.entry{display:flex;justify-content:space-between;gap:8px;padding:7px;background:#0d141b;border:1px solid var(--line);border-radius:7px;font-size:11px}
-.entry b{color:var(--green)}
-@media(max-width:440px){body{padding:6px}.tabs{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr 1fr}.pool{grid-template-columns:1fr auto}.die{width:27px;height:27px}}
-</style>
-</head>
+:root{color-scheme:dark;--bg:#0b1016;--panel:#17212c;--panel2:#0e151d;--line:#3a4a5d;--muted:#aab6c5;--red:#e43e45;--green:#42df91;--gold:#ffd166}
+*{box-sizing:border-box}body{margin:0;padding:8px;background:linear-gradient(150deg,#202c39,#090d12 65%);color:#f3f6fa;font:13px/1.35 system-ui,sans-serif}.wrap{max-width:760px;margin:auto}
+header{display:flex;align-items:center;gap:10px;padding:3px 2px 9px}.mark{width:42px;height:42px;object-fit:contain}.brand{border-left:3px solid var(--red);padding-left:10px;flex:1}h1{font-size:18px;margin:0;font-weight:900}.sub{color:var(--muted);font-size:10px}
+.panel{background:linear-gradient(145deg,#1c2733,#121a23);border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:8px}.sticky{position:sticky;top:0;z-index:10;background:#101720f5;border:2px solid var(--red);backdrop-filter:blur(12px)}
+.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.grow{flex:1;min-width:0}.muted{color:var(--muted);font-size:11px}h2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.tabs{display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:8px}.tab,button{background:#202d3b;border:1px solid #536478;color:#f5f7fa;border-radius:7px;padding:8px 7px;font-weight:800;cursor:pointer}.tab{font-size:10px;padding:8px 2px;color:var(--muted)}.tab.active{background:#641e25;border:2px solid var(--red);color:white}
+button.primary{background:linear-gradient(#e94b50,#a91f2b);border:1px solid #ff6067}.view.hidden{display:none!important}
+input,select{width:100%;min-width:0;background:#0b1118;color:white;border:1px solid #526276;border-radius:7px;padding:7px;font:700 13px system-ui}label{display:block;color:var(--muted);font-size:10px;font-weight:800;margin:0 0 3px;text-transform:uppercase;letter-spacing:.04em}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:7px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.field{min-width:0}.section{border-top:1px solid var(--line);padding-top:9px;margin-top:9px}
+.profiletop{display:flex;gap:10px;align-items:center}.avatar{width:68px;height:68px;border-radius:9px;object-fit:cover;background:#0b1118;border:1px solid var(--line)}.avatar.empty{display:grid;place-items:center;color:var(--muted)}
+.skillrow,.poolrow,.combatant{display:grid;grid-template-columns:minmax(0,1fr) 64px auto;gap:6px;align-items:center;background:#0d151e;border:1px solid var(--line);border-radius:8px;padding:7px;margin-bottom:5px}.skillrow input{padding:5px}.poolrow{grid-template-columns:minmax(0,1fr) auto}.poolrow strong{font-size:12px}.poolrow .desc{font-size:10px;color:var(--muted)}.poolrow .count{font-size:17px;font-weight:900;color:var(--gold);min-width:32px;text-align:right}
+.result{font-size:18px;font-weight:900}.dice{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}.die{border:1.5px solid #aeb9c7;border-radius:6px;width:27px;height:27px;display:grid;place-items:center;font-weight:900}.die.hit{color:var(--green);border-color:var(--green)}.die.one{color:#ff858b;border-color:var(--red)}
+.bigroll{width:100%;font-size:18px;padding:13px;margin-top:9px}.portraitline{display:flex;align-items:center;gap:8px}.combatant{grid-template-columns:minmax(0,1fr) 90px 70px;}.combatant .score{text-align:right;font-size:19px;font-weight:900;color:var(--green)}.combatant.active{border-color:var(--gold)}.pill{font-size:10px;color:var(--muted)}.note{font-size:10px;color:var(--muted);margin-top:7px}.actions{display:flex;gap:6px;flex-wrap:wrap}.actions button{font-size:11px}
+@media(max-width:440px){.tabs{grid-template-columns:repeat(4,1fr)}.grid3{grid-template-columns:1fr 1fr}.combatant{grid-template-columns:minmax(0,1fr) 82px 54px}}
+</style></head>
 <body><div class="wrap">
-<header><img class="mark" src="./icon.png" alt="Shadowrun-Drache"><div class="brand"><h1>SHADOWRUN 6 – WÜRFEL</h1><div class="version">Version 1.5.0 · Würfelkonsole</div></div></header>
-
-<section class="panel result-panel">
- <div class="result-head"><strong id="last-title">Letzter Wurf: Noch kein Wurf</strong><span class="muted" id="roll-time">—</span></div>
- <div class="dice" id="dice"><span class="muted">Wähle einen Pool oder gib eine Würfelzahl ein.</span></div>
- <div class="summary"><span><b id="successes">—</b> Erfolge</span><span id="failure-text">— keine Erfolge</span><span id="roll-count" class="muted"></span></div>
- <div class="alert" id="alert"></div>
-</section>
-
-<nav class="tabs" aria-label="Kategorien">
- <button class="tab active" data-tab="probe">⚄ Probe</button>
- <button class="tab" data-tab="allgemein">Allgemein</button>
- <button class="tab" data-tab="kampf">Kampf</button>
- <button class="tab" data-tab="rigging">Rigging</button>
- <button class="tab" data-tab="decking">Decking</button>
- <button class="tab" data-tab="magie">Magie</button>
- <button class="tab" data-tab="tools">Tools</button>
+<header><img class="mark" src="./icon.png" alt="Drache"><div class="brand"><h1>SHADOWRUN 6 · CHARAKTERWÜRFEL</h1><div class="sub">Version 1.6.0 · Charakterprofile & Initiative</div></div></header>
+<section class="panel sticky"><div class="row between"><strong id="lastlabel">Noch kein Wurf</strong><span class="muted" id="clock">—</span></div><div class="row between" style="margin-top:5px"><div class="result" id="lastresult">Wähle eine Probe</div><div class="muted" id="lastdetail"></div></div><div class="dice" id="dice"></div></section>
+<nav class="tabs">
+<button class="tab" data-tab="profile">Charakter</button><button class="tab active" data-tab="probe">Probe</button><button class="tab" data-tab="allgemein">Allg.</button><button class="tab" data-tab="kampf">Kampf</button><button class="tab" data-tab="rigging">Rigging</button><button class="tab" data-tab="decking">Decking</button><button class="tab" data-tab="magie">Magie</button><button class="tab" data-tab="initiative">Initiative</button>
 </nav>
-
 <section id="view-probe" class="view">
- <div class="panel">
-  <div class="section-head"><h2>Würfelprobe</h2><span class="muted" id="selected-source">Freie Probe</span></div>
-  <div class="grid2">
-   <div class="control"><label>Würfelpool</label><div class="stepper"><button data-step="pool" data-delta="-1">−</button><input id="pool" type="number" min="0" max="100" value="6"><button data-step="pool" data-delta="1">+</button></div></div>
-   <div class="control"><label>Schwelle</label><div class="stepper"><button data-step="threshold" data-delta="-1">−</button><input id="threshold" type="number" min="0" max="100" value="0"><button data-step="threshold" data-delta="1">+</button></div></div>
-   <div class="control"><label>Modifikator</label><div class="stepper"><button data-step="modifier" data-delta="-1">−</button><input id="modifier" type="number" min="-100" max="100" value="0"><button data-step="modifier" data-delta="1">+</button></div></div>
-   <div class="control"><label>Aktionsart</label><select id="action"><option>Probe</option><option>Vergleichende Probe</option><option>Angriff</option><option>Verteidigung</option><option>Schadenswiderstand</option></select></div>
-  </div>
-  <div class="special">
-   <label><input id="edge" type="checkbox"> Edge: 6 = 2 Erfolge</label>
-   <label><input id="glitch-check" type="checkbox" checked> Patzer prüfen</label>
-  </div>
-  <button class="roll primary" id="roll">⚄ WÜRFELN</button>
-  <div class="note">Du kannst den Würfelpool jederzeit direkt überschreiben. Ein ausgewählter Regel-Pool dient nur als Ausgangswert.</div>
- </div>
- <div class="panel"><div class="section-head"><h2>Wurfprotokoll</h2><button id="clear-log">Leeren</button></div><div class="history" id="history"><div class="muted">Noch keine Würfe.</div></div></div>
+ <div class="panel"><div class="row between"><h2>Würfelprobe</h2><span class="muted" id="chosen">Freie Probe</span></div>
+ <div class="grid3"><div class="field"><label>Würfelpool</label><input id="pool" type="number" min="0" value="6"></div><div class="field"><label>Modifikator</label><input id="mod" type="number" value="0"></div><div class="field"><label>Schwelle</label><input id="threshold" type="number" min="0" value="0"></div></div>
+ <div class="grid2 section"><div class="field"><label>Aktionsart</label><select id="action"><option>Probe</option><option>Angriff</option><option>Verteidigung</option><option>Schadenswiderstand</option><option>Vergleichende Probe</option></select></div><div class="field"><label>Optionen</label><div class="row" style="padding-top:8px"><label style="text-transform:none"><input id="edge" type="checkbox" style="width:auto"> Edge 6=2</label><label style="text-transform:none"><input id="glitch" type="checkbox" checked style="width:auto"> Patzer</label></div></div></div>
+ <button class="primary bigroll" id="roll">⚄ WÜRFELN</button><div class="note">Pool aus einem Tab auswählen oder hier frei eingeben. Modifikatoren bleiben separat.</div></div>
 </section>
-
-<section id="view-allgemein" class="view hidden"><div class="panel"><div class="section-head"><h2>Allgemeine Proben</h2><span class="muted">Grundregelwerk</span></div><div class="pool-list" id="list-allgemein"></div></div></section>
-<section id="view-kampf" class="view hidden"><div class="panel"><div class="section-head"><h2>Kampf</h2><span class="muted">Grundregelwerk</span></div><div class="pool-list" id="list-kampf"></div></div></section>
-<section id="view-rigging" class="view hidden"><div class="panel"><div class="section-head"><h2>Rigging</h2><span class="muted">Grundregelwerk S. 196–201, 330</span></div><div class="pool-list" id="list-rigging"></div></div></section>
-<section id="view-decking" class="view hidden"><div class="panel"><div class="section-head"><h2>Decking & Matrix</h2><span class="muted">Grundregelwerk S. 178–185</span></div><div class="pool-list" id="list-decking"></div></div></section>
-<section id="view-magie" class="view hidden"><div class="panel"><div class="section-head"><h2>Magie</h2><span class="muted">Grundregelwerk S. 139, 163</span></div><div class="pool-list" id="list-magie"></div></div></section>
-
-<section id="view-tools" class="view hidden"><div class="panel"><div class="section-head"><h2>Tools & Einstellungen</h2></div>
- <div class="control"><label>Spielername</label><input id="player-name" maxlength="40" placeholder="Charaktername"></div>
- <div class="control" style="margin-top:8px"><label>Eigene freie Probe</label><input id="custom-name" placeholder="z. B. Verfolgungsprobe"></div>
- <div class="grid2" style="margin-top:8px"><div class="control"><label>Wert 1</label><input id="custom-a" placeholder="Fertigkeit"></div><div class="control"><label>Wert 2</label><input id="custom-b" placeholder="Attribut"></div></div>
- <button id="add-custom" style="margin-top:8px">＋ Eigene Probe hinzufügen</button><div class="pool-list" id="list-custom" style="margin-top:8px"></div>
- <div class="note">Eigene Proben und eingetragene Werte werden lokal in diesem Browser gespeichert.</div>
- </div></section>
-
-<script type="module">
-import OBR from "https://esm.sh/@owlbear-rodeo/sdk@3.1.0";
+<section id="view-profile" class="view hidden">
+ <div class="panel"><h2>Spielercharakter</h2><div class="profiletop"><img id="portrait" class="avatar" alt="Charakterportrait"><div class="grow"><div class="field"><label>Charaktername</label><input id="charname" placeholder="Name des Shadowrunners"></div><div class="field" style="margin-top:5px"><label>Portrait hochladen</label><input id="portraitfile" type="file" accept="image/*"></div></div></div>
+ <div class="section"><h2>Attribute</h2><div class="grid3" id="attributes"></div></div>
+ <div class="section"><div class="row between"><h2>Fertigkeiten</h2><button id="addskill">＋ Fertigkeit</button></div><div id="skills"></div></div>
+ <div class="section"><h2>Initiative & Spezialwerte</h2><div class="grid3">
+ <div class="field"><label>Initiativewürfel physisch</label><input id="physicaldice" type="number" min="1" value="1"></div>
+ <div class="field"><label>Magie</label><input id="magic" type="number" min="0" value="0"></div>
+ <div class="field"><label>Resonanz</label><input id="resonance" type="number" min="0" value="0"></div>
+ <div class="field"><label>Datenverarbeitung</label><input id="data" type="number" min="0" value="0"></div>
+ <div class="field"><label>Firewall</label><input id="firewall" type="number" min="0" value="0"></div>
+ <div class="field"><label>Zusatz-Initiativewürfel</label><input id="bonusdice" type="number" value="0"></div>
+ </div><button class="primary" id="saveprofile" style="margin-top:9px;width:100%">Charakter speichern</button><div class="note" id="savehint">Profil wird lokal in diesem Browser gespeichert.</div></div></div>
+</section>
+<section id="view-allgemein" class="view hidden"><div class="panel"><h2>Allgemeine Proben</h2><div id="pools-allgemein"></div></div></section>
+<section id="view-kampf" class="view hidden"><div class="panel"><h2>Kampf</h2><div id="pools-kampf"></div></div></section>
+<section id="view-rigging" class="view hidden"><div class="panel"><h2>Rigging</h2><div id="pools-rigging"></div></div></section>
+<section id="view-decking" class="view hidden"><div class="panel"><h2>Decking & Matrix</h2><div id="pools-decking"></div></div></section>
+<section id="view-magie" class="view hidden"><div class="panel"><h2>Magie</h2><div id="pools-magie"></div></div></section>
+<section id="view-initiative" class="view hidden">
+ <div class="panel"><div class="row between"><h2>Initiativeverwaltung</h2><span class="muted" id="roundlabel">Kampfrunde 1</span></div>
+ <div class="field"><label>Initiativmodus für SC</label><select id="pcmode"><option value="physical">Physisch</option><option value="astral">Astral</option><option value="ar">Virtuell – AR</option><option value="cold">Virtuell – VR kaltes Sim</option><option value="hot">Virtuell – VR heißes Sim</option></select></div>
+ <button class="primary bigroll" id="rollinitiative">Initiative würfeln</button>
+ <div class="section"><div class="row between"><h2>Teilnehmer</h2><button id="addcombatant">＋ Add Combatant</button></div><div id="combatants"></div><div class="note">SC-Initiative wird aus dem gespeicherten Charakterprofil berechnet. NSCs kannst du manuell ergänzen. Jeder Teilnehmer hat einen eigenen Initiativmodus.</div></div>
+ <div class="actions"><button id="nextpass">Nächster Initiativedurchgang (−10)</button><button id="nextround">Neue Kampfrunde</button><button id="clearcombat">Kampf leeren</button></div>
+ </div>
+ <div class="panel hidden" id="npcform"><h2>NSC hinzufügen</h2><div class="grid2"><div class="field"><label>Name</label><input id="npcname" placeholder="NSC-Name"></div><div class="field"><label>Modus</label><select id="npcmode"><option value="physical">Physisch</option><option value="astral">Astral</option><option value="ar">Virtuell – AR</option><option value="cold">Virtuell – VR kalt</option><option value="hot">Virtuell – VR heiß</option></select></div><div class="field"><label>Reaktion</label><input id="npcreaction" type="number" value="3"></div><div class="field"><label>Intuition</label><input id="npcintuition" type="number" value="3"></div><div class="field"><label>Datenverarbeitung</label><input id="npcdata" type="number" value="0"></div><div class="field"><label>Initiativewürfel</label><input id="npcdice" type="number" value="1"></div></div><button class="primary" id="savenpc" style="margin-top:8px;width:100%">NSC übernehmen</button></div>
+</section>
+</div>
+<script>
 const $=id=>document.getElementById(id);
+const attrs=["Konstitution","Geschicklichkeit","Reaktion","Stärke","Willenskraft","Logik","Intuition","Charisma","Edge"];
+const attrIds=["kon","ges","rea","sta","wil","log","intu","cha","edgeattr"];
+const defaultProfile={name:"",portrait:"",attrs:{},skills:[],physicaldice:1,magic:0,resonance:0,data:0,firewall:0,bonusdice:0};
+let profile=loadProfile(),combatants=[],round=1,selectedName="Freie Probe";
+function loadProfile(){try{return {...defaultProfile,...JSON.parse(localStorage.getItem("sr6-profile-v160")||"{}")}}catch{return {...defaultProfile}}}
+function saveProfile(){profile.name=$("charname").value.trim();attrIds.forEach((id,i)=>profile.attrs[attrs[i]]=num(id));profile.physicaldice=num("physicaldice")||1;["magic","resonance","data","firewall","bonusdice"].forEach(k=>profile[k]=num(k));profile.skills=[...document.querySelectorAll(".skillrow")].map(r=>({name:r.querySelector(".skillname").value.trim(),value:parseInt(r.querySelector(".skillvalue").value)||0})).filter(s=>s.name);localStorage.setItem("sr6-profile-v160",JSON.stringify(profile));$("savehint").textContent="Gespeichert: "+new Date().toLocaleTimeString("de-DE");renderPools()}
+function num(id){return parseInt($(id).value,10)||0}
+function attr(name){return parseInt(profile.attrs[name])||0}
+function skill(name){let s=profile.skills.find(x=>x.name.toLowerCase()===name.toLowerCase());return s?s.value:0}
+function initProfileUI(){ $("charname").value=profile.name||"";attrIds.forEach((id,i)=>{const d=document.createElement("div");d.className="field";d.innerHTML='<label>'+attrs[i]+'</label><input type="number" min="0" id="'+id+'" value="'+(profile.attrs[attrs[i]]||0)+'">';$("attributes").append(d)});["physicaldice","magic","resonance","data","firewall","bonusdice"].forEach(k=>$(k).value=profile[k]??(k==="physicaldice"?1:0));(profile.skills||[]).forEach(addSkillRow);if(profile.portrait){$("portrait").src=profile.portrait}else{$("portrait").src="";$("portrait").classList.add("empty")}}
+function addSkillRow(s={name:"",value:0}){const r=document.createElement("div");r.className="skillrow";const n=document.createElement("input");n.className="skillname";n.placeholder="Fertigkeitsname";n.value=s.name;const v=document.createElement("input");v.className="skillvalue";v.type="number";v.min="0";v.value=s.value;const del=document.createElement("button");del.textContent="×";del.onclick=()=>r.remove();r.append(n,v,del);$("skills").append(r)}
+$("addskill").onclick=()=>addSkillRow();$("saveprofile").onclick=saveProfile;
+$("portraitfile").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>1500000){alert("Bitte ein Bild unter 1,5 MB verwenden.");return}const rd=new FileReader();rd.onload=()=>{profile.portrait=rd.result;$("portrait").src=rd.result;$("portrait").classList.remove("empty");saveProfile()};rd.readAsDataURL(f)};
 const catalog={
- allgemein:[
-  ["Wahrnehmung","Wahrnehmung + Intuition","Wahrnehmung","Intuition"],
-  ["Heimlichkeit","Heimlichkeit + Geschicklichkeit","Heimlichkeit","Geschicklichkeit"],
-  ["Einschüchtern","Einschüchtern + Charisma","Einschüchtern","Charisma"],
-  ["Überreden","Überreden + Charisma","Überreden","Charisma"],
-  ["Elektronik","Elektronik + Logik","Elektronik","Logik"],
-  ["Mechanik","Mechanik + Logik","Mechanik","Logik"],
-  ["Athletik","Athletik + Geschicklichkeit","Athletik","Geschicklichkeit"]
- ],
- kampf:[
-  ["Fernkampfangriff","Fernkampf-Fertigkeit + Geschicklichkeit","Fernkampf","Geschicklichkeit"],
-  ["Nahkampfangriff","Nahkampf + Geschicklichkeit","Nahkampf","Geschicklichkeit"],
-  ["Verteidigung","Verteidigungswert gemäß Situation","Verteidigung","Wert"],
-  ["Schadenswiderstand","Konstitution + relevante Panzerung","Konstitution","Panzerung"],
-  ["Waffenloser Kampf (astral)","Astral + Willenskraft","Astral","Willenskraft"]
- ],
- rigging:[
-  ["Handlingprobe (manuell / AR)","Steuern + Reaktion","Steuern","Reaktion"],
-  ["Handlingprobe (hineingesprungen / VR)","Steuern + Intuition","Steuern","Intuition"],
-  ["Fahrzeugangriff","Steuern + Sensor","Steuern","Sensor"],
-  ["Fahrzeug-Verteidigungswert","Steuern + Panzerung","Steuern","Panzerung"],
-  ["Drohnenangriff (autonom)","Waffen-Zielerfassung + Sensor","Zielerfassung","Sensor"],
-  ["Drohnenverteidigung (autonom)","Ausweichen + Pilot","Ausweichen","Pilot"],
-  ["Drohnen-Wahrnehmung","Clearsight + Sensor","Clearsight","Sensor"],
-  ["Drohnen-Heimlichkeit","Stealth + Pilot","Stealth","Pilot"]
- ],
- decking:[
-  ["Brute Force / Sondieren","Cracken + Logik","Cracken","Logik"],
-  ["Datei cracken","Cracken + Logik","Cracken","Logik"],
-  ["Matrixwahrnehmung","Computer + Intuition","Computer","Intuition"],
-  ["Elektronische Kriegsführung","Elektronische Kriegsführung + Logik","Elektronische Kriegsführung","Logik"],
-  ["Ausstöpseln","Elektronik + Willenskraft","Elektronik","Willenskraft"],
-  ["Matrixverteidigung","Logik + Intuition","Logik","Intuition"]
- ],
- magie:[
-  ["Spruchzauberei","Hexerei + Magie","Hexerei","Magie"],
-  ["Astralkampf – Angriffswert","Magie + Traditionsattribut","Magie","Traditionsattribut"],
-  ["Astralkampf – Verteidigungswert","Intuition + natürliche Panzerung + Panzerungseffekte","Intuition","Panzerung"],
-  ["Astralkampf – waffenlos","Astral + Willenskraft","Astral","Willenskraft"],
-  ["Waffenfokus","Nahkampf + Willenskraft","Nahkampf","Willenskraft"],
-  ["Astralkampf – Schadenswiderstand","Willenskraft","Willenskraft","—"]
- ]
+ allgemein:[["Wahrnehmung","Wahrnehmung","Intuition"],["Heimlichkeit","Heimlichkeit","Geschicklichkeit"],["Athletik","Athletik","Geschicklichkeit"],["Einschüchtern","Einfluss","Charisma"],["Überreden","Einfluss","Charisma"],["Elektronik","Elektronik","Logik"],["Mechanik","Mechanik","Logik"],["Wissen / Nachforschung","Wissensfertigkeit","Logik"]],
+ kampf:[["Fernkampfangriff","Feuerwaffen","Geschicklichkeit"],["Nahkampfangriff","Nahkampf","Geschicklichkeit"],["Waffenloser Angriff","Nahkampf","Geschicklichkeit"],["Verteidigung","", "Reaktion"],["Schadenswiderstand","", "Konstitution"]],
+ rigging:[["Fahrzeug steuern (AR)","Steuern","Reaktion"],["Fahrzeug steuern (VR)","Steuern","Intuition"],["Fahrzeugwaffe","Mechanik","Logik"],["Drohnenwahrnehmung","Elektronische Kriegsführung","Intuition"],["Drohnenbefehl / Handling","Steuern","Reaktion"]],
+ decking:[["Matrixwahrnehmung","Computer","Intuition"],["Brute Force","Cracken","Logik"],["Schleichen in der Matrix","Cracken","Intuition"],["Elektronische Kriegsführung","Elektronische Kriegsführung","Logik"],["Matrixverteidigung","", "Logik"]],
+ magie:[["Spruchzauberei","Hexerei","Magie"],["Beschwören","Beschwören","Magie"],["Bannen","Bannen","Magie"],["Astralkampf","Astralkampf","Intuition"]]
 };
-let values=JSON.parse(localStorage.getItem("sr6-console-v150")||"{}");
-let history=[];
-let currentLabel="Freie Probe",obrReady=false,playerName=localStorage.getItem("sr6-player-name")||"";
-$("player-name").value=playerName;
-function save(){localStorage.setItem("sr6-console-v150",JSON.stringify(values));}
-function val(key){return Math.max(0,Math.min(100,parseInt(values[key]??0,10)||0));}
-function total(key){let p=catalogKey(key);return p?val(key+"a")+val(key+"b"):0}
-function catalogKey(key){for(const [cat,arr] of Object.entries(catalog))if(arr.some((p,i)=>cat+"-"+i===key))return cat;return null}
-function renderCategory(cat){
- const host=$("list-"+cat);host.replaceChildren();
- catalog[cat].forEach((p,i)=>{
-  const key=cat+"-"+i;const card=document.createElement("div");card.className="pool";
-  const left=document.createElement("div");
-  const name=document.createElement("div");name.className="pool-name";name.textContent=p[0];
-  const formula=document.createElement("div");formula.className="pool-formula";formula.textContent=p[1];
-  const fields=document.createElement("div");fields.className="pool-values";
-  [[p[2],"a"],[p[3],"b"]].forEach(([label,suffix])=>{const box=document.createElement("div");const l=document.createElement("label");l.textContent=label;const inp=document.createElement("input");inp.type="number";inp.min="0";inp.max="100";inp.value=val(key+suffix);inp.dataset.key=key+suffix;inp.setAttribute("aria-label",label);box.append(l,inp);fields.append(box)});
-  left.append(name,formula,fields);
-  const side=document.createElement("div");side.className="pool-side";const count=document.createElement("div");count.className="pool-total";count.textContent=(val(key+"a")+val(key+"b"))+" W";
-  const pick=document.createElement("button");pick.className="pick primary";pick.textContent="Auswählen";pick.onclick=()=>selectPool(key,p[0]);
-  side.append(count,pick);card.append(left,side);host.append(card);
-  fields.addEventListener("input",e=>{if(!e.target.dataset.key)return;values[e.target.dataset.key]=Math.max(0,Math.min(100,parseInt(e.target.value,10)||0));count.textContent=(val(key+"a")+val(key+"b"))+" W";save()});
- });
-}
-function selectPool(key,label){const n=val(key+"a")+val(key+"b");$("pool").value=n;$("modifier").value=0;currentLabel=label;$("selected-source").textContent=label;showTab("probe");}
-function showTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".view").forEach(v=>v.classList.add("hidden"));$("view-"+tab).classList.remove("hidden");}
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
-document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{const id=b.dataset.step;const input=$(id);input.value=Math.max(id==="modifier"?-100:0,Math.min(100,(parseInt(input.value,10)||0)+Number(b.dataset.delta)));});
-function renderResult(r){
- $("last-title").textContent="Letzter Wurf: "+r.label+" · "+r.n+"W → "+r.successes+" Erfolge";
- $("roll-time").textContent=r.time;$("dice").replaceChildren();
- r.dice.forEach(n=>{const d=document.createElement("span");d.className="die"+(n>=5?" success":"")+(n===1&&r.glitch?" one":"");d.textContent=n;$("dice").append(d)});
- $("successes").textContent=r.successes;$("failure-text").textContent=(r.n-r.successes)+" keine Erfolge";$("roll-count").textContent=r.player;
- $("alert").className="alert"+(r.critical?" critical":r.glitch?" glitch":"");$("alert").textContent=r.critical?"KRITISCHER PATZER":r.glitch?"PATZER":"";
-}
-function roll(){
- const n=Math.max(0,Math.min(100,parseInt($("pool").value,10)||0)+ (parseInt($("modifier").value,10)||0));
- const dice=Array.from({length:n},()=>crypto.getRandomValues(new Uint32Array(1))[0]%6+1);
- const successes=dice.reduce((s,x)=>s+(x>=5?($("edge").checked&&x===6?2:1):0),0);
- const ones=dice.filter(x=>x===1).length;const glitch=$("glitch-check").checked&&n>0&&ones>n/2;const critical=glitch&&successes===0;
- const r={label:currentLabel==="Freie Probe"?$("action").value:currentLabel,n,successes,dice,glitch,critical,player:$("player-name").value||playerName||"Spieler",time:new Date().toLocaleTimeString("de-DE")};
- renderResult(r);history.unshift(r);history=history.slice(0,20);renderHistory();
- if(obrReady)OBR.broadcast.sendMessage("com.shadowrun6.dice/rolls",{type:"SR6_DICE_ROLL",...r,timestamp:Date.now()}).catch(()=>{});
-}
-function renderHistory(){const el=$("history");el.replaceChildren();if(!history.length){el.textContent="Noch keine Würfe.";return}history.forEach(r=>{const e=document.createElement("div");e.className="entry";const a=document.createElement("span");a.textContent=r.player+" · "+r.label+" · "+r.n+"W";const b=document.createElement("b");b.textContent=r.critical?"KRITISCHER PATZER":r.glitch?"PATZER":r.successes+" Erfolge";e.append(a,b);el.append(e)})}
-$("roll").onclick=roll;$("clear-log").onclick=()=>{history=[];renderHistory()};
-$("player-name").addEventListener("input",()=>{playerName=$("player-name").value;localStorage.setItem("sr6-player-name",playerName)});
-$("add-custom").onclick=()=>{const name=$("custom-name").value.trim();if(!name)return;const id="custom-"+Date.now();values[id]={name,a:0,b:0,left:$("custom-a").value,right:$("custom-b").value};save();renderCustom();};
-function renderCustom(){const host=$("list-custom");host.replaceChildren();Object.entries(values).filter(([k,v])=>k.startsWith("custom-")&&v.name).forEach(([k,v])=>{const b=document.createElement("button");b.textContent=v.name+" · Auswählen";b.onclick=()=>{currentLabel=v.name;$("selected-source").textContent=v.name;$("pool").value=0;showTab("probe")};host.append(b)})}
-Object.keys(catalog).forEach(renderCategory);renderCustom();
-if(OBR.isAvailable){OBR.onReady(async()=>{try{obrReady=true;playerName=await OBR.player.getName()||playerName;$("player-name").value=playerName;OBR.broadcast.onMessage("com.shadowrun6.dice/rolls",ev=>{const d=ev.data;if(!d||d.type!=="SR6_DICE_ROLL"||!Array.isArray(d.dice))return;const dice=d.dice.filter(x=>Number.isInteger(x)&&x>=1&&x<=6);if(dice.length!==d.dice.length)return;const ones=dice.filter(x=>x===1).length;const successes=dice.reduce((s,x)=>s+(x>=5?1:0),0);const r={...d,dice,n:dice.length,successes,glitch:ones>dice.length/2,critical:ones>dice.length/2&&successes===0,time:new Date(d.timestamp||Date.now()).toLocaleTimeString("de-DE")};renderResult(r);history.unshift(r);history=history.slice(0,20);renderHistory()})}catch(e){console.warn(e)}})}
-</script>
-</div></body></html>
+function calcPool(p){let a=p[2]==="Magie"?profile.magic:attr(p[2]);if(p[2]==="Konstitution")a=attr("Konstitution");if(p[2]==="Reaktion")a=attr("Reaktion");if(p[2]==="Intuition")a=attr("Intuition");if(p[2]==="Logik")a=attr("Logik");if(p[2]==="Geschicklichkeit")a=attr("Geschicklichkeit");if(p[2]==="Charisma")a=attr("Charisma");return Math.max(0,a+(p[1]?skill(p[1]):0))}
+function renderPools(){Object.entries(catalog).forEach(([cat,arr])=>{const host=$("pools-"+cat);host.replaceChildren();arr.forEach(p=>{const n=calcPool(p);const row=document.createElement("div");row.className="poolrow";const left=document.createElement("div");left.innerHTML='<strong></strong><div class="desc"></div>';left.querySelector("strong").textContent=p[0];left.querySelector(".desc").textContent=(p[1]||"Attribut") +" + "+p[2];const right=document.createElement("div");right.className="row";const count=document.createElement("span");count.className="count";count.textContent=n+" W";const b=document.createElement("button");b.className="primary";b.textContent="Wählen";b.onclick=()=>{$("pool").value=n;$("mod").value=0;$("chosen").textContent=p[0];selectedName=p[0];show("probe")};right.append(count,b);row.append(left,right);host.append(row)})})}
+function show(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".view").forEach(v=>v.classList.add("hidden"));$("view-"+tab).classList.remove("hidden")}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{if(b.dataset.tab==="profile"||b.dataset.tab==="probe"||b.dataset.tab==="initiative"||b.dataset.tab==="allgemein"||b.dataset.tab==="kampf"||b.dataset.tab==="rigging"||b.dataset.tab==="decking"||b.dataset.tab==="magie")show(b.dataset.tab);});
+function doRoll(n,label){n=Math.max(0,Math.min(100,n));let dice=Array.from({length:n},()=>Math.floor(Math.random()*6)+1),ones=dice.filter(x=>x===1).length,hits=dice.reduce((s,x)=>s+(x>=5?($("edge").checked&&x===6?2:1):0),0),g=$("glitch").checked&&n>0&&ones>n/2,c=g&&hits===0;$("lastlabel").textContent=label;$("lastresult").textContent=hits+" Erfolge";$("lastdetail").textContent=n+"W · "+(c?"Kritischer Patzer":g?"Patzer": "Schwelle "+num("threshold"));$("clock").textContent=new Date().toLocaleTimeString("de-DE");$("dice").replaceChildren();dice.forEach(x=>{const d=document.createElement("span");d.className="die"+(x>=5?" hit":"")+(x===1&&g?" one":"");d.textContent=x;$("dice").append(d)})}
+$("roll").onclick=()=>doRoll(num("pool")+num("mod"),selectedName);
+function modeInfo(mode,c){let base=0,dice=1;if(mode==="physical"||mode==="ar"){base=(c.reaction??attr("Reaktion"))+(c.intuition??attr("Intuition"));dice=mode==="physical"?(c.dice??profile.physicaldice)+profile.bonusdice:1}
+if(mode==="astral"){base=2*(c.intuition??attr("Intuition"));dice=2}
+if(mode==="cold"||mode==="hot"){base=(c.data??profile.data)+(c.intuition??attr("Intuition"));dice=mode==="cold"?3:4}
+return {base,dice}}
+function rollDice(n){return Array.from({length:n},()=>Math.floor(Math.random()*6)+1)}
+function initiativeTotal(c){const m=modeInfo(c.mode,c),roll=rollDice(m.dice);return {total:m.base+roll.reduce((a,b)=>a+b,0),base:m.base,dice:m.dice,roll}}
+function renderCombat(){const host=$("combatants");host.replaceChildren();combatants.sort((a,b)=>(b.total??-999)-(a.total??-999));combatants.forEach((c,i)=>{const r=document.createElement("div");r.className="combatant";const nm=document.createElement("div");nm.innerHTML="<strong></strong><div class='pill'></div>";nm.querySelector("strong").textContent=c.name;nm.querySelector(".pill").textContent=(c.isPC?"SC":"NSC")+" · "+modeLabel(c.mode)+" · "+(c.diceCount||"");const sel=document.createElement("select");["physical","astral","ar","cold","hot"].forEach(m=>{const o=document.createElement("option");o.value=m;o.textContent=modeLabel(m);o.selected=c.mode===m;sel.append(o)});sel.onchange=()=>{c.mode=sel.value;c.total=null;renderCombat()};const score=document.createElement("div");score.className="score";score.textContent=c.total??"—";r.append(nm,sel,score);host.append(r)})}
+function modeLabel(m){return ({physical:"Physisch",astral:"Astral",ar:"Virtuell AR",cold:"VR kalt",hot:"VR heiß"})[m]||m}
+function buildPC(){return {id:"pc",name:profile.name||"Spielercharakter",isPC:true,mode:$("pcmode").value,reaction:attr("Reaktion"),intuition:attr("Intuition"),data:profile.data,dice:profile.physicaldice+profile.bonusdice,diceCount:(profile.physicaldice+profile.bonusdice)+"W6"}}
+$("rollinitiative").onclick=()=>{let pc=buildPC();let existing=combatants.filter(c=>!c.isPC);combatants=[pc,...existing];combatants.forEach(c=>{const x=initiativeTotal(c);c.total=x.total;c.roll=x.roll;c.diceCount=x.dice+"W6"});renderCombat()};
+$("addcombatant").onclick=()=>{$("npcform").classList.toggle("hidden")};
+$("savenpc").onclick=()=>{const name=$("npcname").value.trim();if(!name)return;combatants.push({id:"npc-"+Date.now(),name,isPC:false,mode:$("npcmode").value,reaction:num("npcreaction"),intuition:num("npcintuition"),data:num("npcdata"),dice:num("npcdice"),diceCount:num("npcdice")+"W6",total:null});$("npcform").classList.add("hidden");$("npcname").value="";renderCombat()};
+$("nextpass").onclick=()=>{combatants.forEach(c=>{if(c.total!==null)c.total-=10});renderCombat()};
+$("nextround").onclick=()=>{round++;$("roundlabel").textContent="Kampfrunde "+round;combatants.forEach(c=>c.total=null);renderCombat()};
+$("clearcombat").onclick=()=>{combatants=[];round=1;$("roundlabel").textContent="Kampfrunde 1";renderCombat()};
+initProfileUI();renderPools();renderCombat();
+</script></body></html>

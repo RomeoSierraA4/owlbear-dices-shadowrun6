@@ -1,8 +1,8 @@
 {
-  "name": "Shadowrun 6 Würfel",
-  "version": "1.5.0",
+  "name": "Shadowrun 6 Charakterwürfel",
+  "version": "1.6.0",
   "manifest_version": 1,
-  "description": "Shadowrun-6-Würfelkonsole mit Probe, Allgemein, Kampf, Rigging, Decking und Magie.",
+  "description": "Charakterprofile, automatische Würfelpools und Initiativeverwaltung für Shadowrun 6.",
   "author": "Shadowrun 6",
   "action": {
     "title": "SR6 Würfel",
