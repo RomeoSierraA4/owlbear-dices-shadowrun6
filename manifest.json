@@ -1,8 +1,8 @@
 {
   "name": "Shadowrun 6 Charakterwürfel",
-  "version": "1.7.3",
+  "version": "1.7.4",
   "manifest_version": 1,
-  "description": "Shadowrun 6 Charakterwürfel mit mehreren SCs, Zustandsmonitoren und Initiativeverwaltung. Navigation repariert. Vibecoded by Romeo Sierra A4.",
+  "description": "Shadowrun 6 Charakterwürfel mit mehreren SCs, Zustandsmonitoren und Initiativeverwaltung. Navigation stabilisiert. Vibecoded by Romeo Sierra A4.",
   "author": "Romeo Sierra A4",
   "action": {
     "title": "SR6 Würfel",

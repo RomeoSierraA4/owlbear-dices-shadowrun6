@@ -14,9 +14,9 @@ input,select{width:100%;min-width:0;background:#0b1118;color:white;border:1px so
 .bigroll{width:100%;font-size:18px;padding:13px;margin-top:9px}.hidden{display:none!important}.subtabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:8px}.subtab{padding:6px 9px;font-size:10px}.monitor{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}.boxcheck{display:flex;align-items:center;justify-content:center;aspect-ratio:1;border:1px solid #64748b;border-radius:4px;background:#0b1118;cursor:pointer}.boxcheck input{width:15px;height:15px;accent-color:var(--red)}.monitor-label{font-size:10px;color:var(--muted);margin:6px 0}.combatant{grid-template-columns:minmax(0,1fr) 90px}.combatant input{text-align:right}.actions{display:flex;gap:6px;flex-wrap:wrap}.buildstamp{position:fixed;right:9px;bottom:8px;z-index:30;padding:5px 9px;border:1px solid #536478;border-radius:999px;background:#0b1118ed;color:#d7e0eb;font-size:10px;font-weight:800;box-shadow:0 2px 10px #0008;pointer-events:none}.buildstamp strong{color:#ffd166}.actions button{font-size:11px}
 @media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.monitor{gap:3px}.boxcheck input{width:13px;height:13px}}
 </style></head><body><div class="wrap">
-<header><img class="mark" src="./icon.png" alt="Drache"><div class="brand"><h1>SHADOWRUN 6 · CHARAKTERWÜRFEL</h1><div class="sub">Version 1.7.3 · Navigation repariert</div></div></header>
+<header><img class="mark" src="./icon.png" alt="Drache"><div class="brand"><h1>SHADOWRUN 6 · CHARAKTERWÜRFEL</h1><div class="sub">Version 1.7.4 · Navigation stabilisiert</div></div></header>
 <section class="panel sticky"><div class="row between"><strong id="lastlabel">Noch kein Wurf</strong><span class="muted" id="clock">—</span></div><div class="row between" style="margin-top:5px"><div class="result" id="lastresult">Wähle eine Probe</div><div class="muted" id="lastdetail"></div></div><div class="dice" id="dice"></div></section>
-<nav class="tabs" id="mainTabs"><button class="tab active" id="addchar">＋ SC hinzufügen</button><button class="tab" data-main="initiative">Initiative</button></nav>
+<nav class="tabs" id="mainTabs"><button type="button" class="tab active" id="addchar">＋ SC hinzufügen</button><button type="button" class="tab" id="showinitiative" data-main="initiative">Initiative</button></nav>
 <section id="characterView" class="view">
  <div class="tabs subtabs" id="characterTabs"></div>
  <div id="characterBody"></div>
@@ -30,7 +30,7 @@ input,select{width:100%;min-width:0;background:#0b1118;color:white;border:1px so
  <div class="panel hidden" id="npcform"><h2>NSC hinzufügen</h2><div class="grid2"><div class="field"><label>Name</label><input id="npcname" placeholder="NSC-Name"></div><div class="field"><label>Grundreaktion</label><input id="npcbase" type="number" value="8"></div><div class="field"><label>Initiativwürfel</label><input id="npcdice" type="number" value="1"></div></div><button class="primary" id="savenpc" style="margin-top:8px;width:100%">NSC übernehmen</button></div>
 </section>
 </div>
-<div class="buildstamp">Version <strong>1.7.3</strong> · Vibecoded by Romeo Sierra A4</div>
+<div class="buildstamp">Version <strong>1.7.4</strong> · Vibecoded by Romeo Sierra A4</div>
 <script>
 const $=id=>document.getElementById(id);
 const ATTRS=["Konstitution","Geschicklichkeit","Reaktion","Stärke","Willenskraft","Logik","Intuition","Charisma","Edge"];
@@ -49,8 +49,24 @@ function attr(ch,name){return Number(ch.attrs[name]||0)}
 function skill(ch,name){const s=ch.skills.find(x=>x.name===name);return s?Number(s.value)||0:0}
 function calc(ch,p){const a=p[2]==="Magie"?ch.magic:attr(ch,p[2]);return Math.max(0,a+(p[1]?skill(ch,p[1]):0))}
 function showMain(which){$("characterView").classList.toggle("hidden",which!=="characters");$("initiativeView").classList.toggle("hidden",which!=="initiative");document.querySelectorAll("[data-main]").forEach(b=>b.classList.toggle("active",b.dataset.main===which));}
-document.querySelectorAll("[data-main]").forEach(b=>b.onclick=()=>showMain(b.dataset.main));
-$("addchar").addEventListener("click",ev=>{ev.preventDefault();characters.push(makeCharacter(""));activeChar=characters.length-1;activeSub="allgemein";showMain("characters");renderCharacters();});
+// Hauptnavigation: explizite Handler plus Delegation als Fallback für eingebettete Webviews.
+function addCharacter(){
+ characters.push(makeCharacter(""));
+ activeChar=characters.length-1;
+ activeSub="allgemein";
+ showMain("characters");
+ renderCharacters();
+}
+$("addchar").type="button";
+$("showinitiative").type="button";
+$("addchar").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();addCharacter();});
+$("showinitiative").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("initiative");});
+document.addEventListener("click",ev=>{
+ const button=ev.target.closest("button");
+ if(!button)return;
+ if(button.id==="addchar" && !ev.defaultPrevented){addCharacter();}
+ else if(button.id==="showinitiative"){showMain("initiative");}
+});
 function renderCharacters(){
  const tabs=$("characterTabs");tabs.replaceChildren();
  characters.forEach((c,i)=>{const b=document.createElement("button");b.className="tab"+(i===activeChar?" active":"");b.textContent=c.name||"SC "+(i+1);b.onclick=()=>{activeChar=i;activeSub="allgemein";renderCharacters()};tabs.append(b)});
