@@ -1,0 +1,14 @@
+{
+  "name": "Shadowrun 6 Würfel",
+  "version": "1.4.0",
+  "manifest_version": 1,
+  "description": "SR6-Spielerpools, gemeinsamer Live-Würfelfeed und Patzer-/kritische-Patzer-Erkennung.",
+  "author": "Custom extension",
+  "action": {
+    "title": "SR6 Würfel",
+    "icon": "./icon.svg",
+    "popover": "./",
+    "width": 560,
+    "height": 820
+  }
+}
