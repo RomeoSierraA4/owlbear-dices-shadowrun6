@@ -1,8 +1,8 @@
 {
   "name": "Shadowrun 6 Charakterwürfel",
-  "version": "1.6.0",
+  "version": "1.7.0",
   "manifest_version": 1,
-  "description": "Charakterprofile, automatische Würfelpools und Initiativeverwaltung für Shadowrun 6.",
+  "description": "Mehrere Shadowrun-6-Charaktere mit Zustandsmonitoren, automatischen Würfelpools und Initiativeverwaltung.",
   "author": "Shadowrun 6",
   "action": {
     "title": "SR6 Würfel",
