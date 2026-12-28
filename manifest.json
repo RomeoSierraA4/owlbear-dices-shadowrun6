@@ -1,9 +1,9 @@
 {
   "name": "Shadowrun 6 Charakterwürfel",
-  "version": "1.7.1",
+  "version": "1.7.3",
   "manifest_version": 1,
-  "description": "Mehrere Shadowrun-6-Charaktere mit Zustandsmonitoren, automatischen Würfelpools und Initiativeverwaltung.",
-  "author": "Shadowrun 6",
+  "description": "Shadowrun 6 Charakterwürfel mit mehreren SCs, Zustandsmonitoren und Initiativeverwaltung. Navigation repariert. Vibecoded by Romeo Sierra A4.",
+  "author": "Romeo Sierra A4",
   "action": {
     "title": "SR6 Würfel",
     "icon": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/icon.png",
