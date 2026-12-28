@@ -1,13 +1,13 @@
 {
   "name": "Shadowrun 6 Würfel",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "manifest_version": 1,
-  "description": "SR6-Spielerpools, Würfelfeed und Patzererkennung.",
+  "description": "Shadowrun 6 Würfel mit Spielerpools und Patzererkennung.",
   "author": "Shadowrun 6",
   "action": {
     "title": "SR6 Würfel",
-    "icon": "/icon.png",
-    "popover": "/",
+    "icon": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/icon.png",
+    "popover": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/",
     "width": 560,
     "height": 820
   }
