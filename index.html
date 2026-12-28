@@ -1,145 +1,215 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#10151c"><title>Shadowrun 6 Würfel</title>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10151c">
+<title>Shadowrun 6 – Würfel</title>
 <style>
-:root{color-scheme:dark;--bg:#10151c;--panel:#1a222d;--panel2:#222d3a;--text:#edf2f7;--muted:#a8b3c2;--accent:#e04b3f;--success:#ffd166;--border:#344252}
-*{box-sizing:border-box}body{margin:0;padding:6px;background:radial-gradient(ellipse at top,#202b38 0%,var(--bg) 62%);color:var(--text);font:12px/1.32 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:820px;margin:auto}
-header{display:flex;align-items:center;gap:7px;margin:0 0 6px}.mark{width:30px;height:30px;object-fit:contain;display:block}h1{font-size:15px;margin:0}.sub,.muted,.note{color:var(--muted);font-size:11px}
-.panel{background:linear-gradient(145deg,#202a36,#171e27);border:1px solid var(--border);border-radius:9px;padding:7px;margin-bottom:6px;box-shadow:0 8px 24px #0003}
-label{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px}input{min-width:0;width:100%;background:#0e141b;color:var(--text);border:1px solid #435265;border-radius:8px;padding:4px 6px;font:600 11px system-ui}
-button{border:1px solid #4b5a6c;background:var(--panel2);color:var(--text);border-radius:6px;padding:5px 7px;font-size:11px;font-weight:750;cursor:pointer}button:hover{border-color:var(--accent);filter:brightness(1.12)}button:disabled{opacity:.45;cursor:not-allowed}button.primary{background:var(--accent);border-color:#f06b5f;color:white}.toolbar{display:flex;gap:8px;align-items:end;flex-wrap:wrap}.grow{flex:1;min-width:150px}.small{font-size:11px;padding:5px 8px}
-.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:5px}.sectionhead h2{font-size:12px;margin:0;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-.status{font-size:10px;padding:4px 7px;border-radius:99px;background:#253444;color:#c5d5e5}.status.ok{background:#183c32;color:#9be0bd}.status.warn{background:#47321b;color:#ffd18b}
-.poollist,.roster{display:flex;flex-direction:column;gap:5px}.poolcard,.playercard{background:#111821;border:1px solid var(--border);border-radius:7px;padding:6px}.pooltop{display:flex;align-items:center;gap:6px;margin-bottom:4px}.pooltitle{flex:1;font-weight:800}.pooltotal{color:var(--success);font-weight:900;font-size:18px}.fields{display:grid;grid-template-columns:minmax(0,1.5fr) 42px minmax(0,1.5fr) 42px;gap:4px;align-items:end}.field input{text-align:center}.poolactions{display:flex;gap:4px;margin-top:4px}.poolactions .rollpool{flex:1}
-.playerhead{display:flex;align-items:center;gap:8px;margin-bottom:7px}.playername{font-weight:850;flex:1}.playerpools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.remote-pool{display:flex;justify-content:space-between;align-items:center;gap:5px;background:#1a2531;border:1px solid #344252;border-radius:7px;padding:6px}.remote-pool span{font-size:11px;overflow:hidden;text-overflow:ellipsis}.remote-pool b{color:var(--success);white-space:nowrap}.remote-pool button{padding:4px 7px;font-size:10px}
-.dice{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;min-height:25px}.die{aspect-ratio:1;display:grid;place-items:center;border-radius:8px;background:#d9e0e8;color:#18212b;font-size:14px;font-weight:600;box-shadow:inset 0 -3px 0 #0002}.die.glitch-one{background:#f08b91;color:#311014;font-weight:950;outline:2px solid #e04b3f}.die.success{background:var(--success);color:#171717;font-weight:950;outline:2px solid #fff3;box-shadow:0 0 12px #ffd16655,inset 0 -3px 0 #0002}.empty{grid-column:1/-1;color:var(--muted);text-align:center;padding:15px 6px;border:1px dashed var(--border);border-radius:9px;font-size:12px}
-.summary{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px}.stat{background:#0f151d;border:1px solid var(--border);border-radius:6px;padding:4px;text-align:center}.stat strong{display:block;font-size:18px}.stat span{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}.successstat strong{color:var(--success)}
-.glitch-alert{display:none;margin-top:5px;padding:6px 8px;border-radius:9px;font-weight:900;text-align:center;letter-spacing:.03em}
-.glitch-alert.show{display:block}.result-panel{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);box-shadow:0 5px 18px #0009;border-color:#8b3437}.glitch-alert.normal{background:#183c32;border:1px solid #34765d;color:#a8efc9}.glitch-alert.glitch{background:#493515;border:1px solid #a97825;color:#ffd18b}.glitch-alert.critical{background:#551f25;border:1px solid #d34b56;color:#ffb4ba;box-shadow:0 0 16px #e04b3f44}
-.history{display:flex;flex-direction:column;gap:5px}.entry{display:flex;justify-content:space-between;gap:10px;background:#111821;border:1px solid var(--border);border-radius:8px;padding:7px 9px;font-size:11px}.entry b{color:var(--success)}
-.note{margin-top:4px;font-size:10px}.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:10px;margin:10px 0}
-@media(max-width:430px){.fields{grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr) 38px}.dice{grid-template-columns:repeat(8,minmax(0,1fr))}.playerpools{grid-template-columns:1fr}}
-</style></head>
+:root{color-scheme:dark;--bg:#090d12;--panel:#151c25;--panel2:#202a36;--text:#f2f5f8;--muted:#a8b3c2;--red:#e43e45;--green:#42df91;--line:#394656;--gold:#ffd166}
+*{box-sizing:border-box}
+body{margin:0;padding:10px;background:radial-gradient(ellipse at top,#202a36 0%,#090d12 65%);color:var(--text);font:14px/1.35 system-ui,-apple-system,Segoe UI,sans-serif}
+.wrap{max-width:760px;margin:auto}
+header{display:flex;align-items:center;gap:12px;padding:4px 2px 10px}
+.mark{width:48px;height:48px;object-fit:contain}
+.brand{border-left:3px solid var(--red);padding-left:12px;flex:1}
+h1{font-size:20px;line-height:1.1;margin:0;font-weight:850}
+.version{font-size:11px;color:var(--muted);margin-top:4px}
+.panel{background:linear-gradient(145deg,#1b2430,#121820);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:9px;box-shadow:0 6px 20px #0005}
+.result-panel{position:sticky;top:0;z-index:20;border:2px solid var(--red);background:#10151cf2;backdrop-filter:blur(12px)}
+.result-head,.section-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:7px}
+.result-head strong{font-size:14px}.muted{color:var(--muted);font-size:11px}
+.dice{display:flex;flex-wrap:wrap;gap:5px;min-height:28px}
+.die{width:30px;height:30px;display:grid;place-items:center;border:2px solid #b7c1cc;border-radius:7px;font-size:16px;font-weight:850}
+.die.success{border-color:var(--green);color:var(--green)}
+.die.one{border-color:var(--red);color:#ff9298}
+.summary{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12px}
+.summary b{color:var(--green)}.alert{font-weight:850;margin-top:6px;font-size:12px}.alert.glitch{color:#ffd18b}.alert.critical{color:#ff9298}
+.tabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:9px}
+.tab{padding:9px 3px;border-radius:8px;background:#111820;border:1px solid var(--line);font-size:11px;font-weight:800;color:var(--muted)}
+.tab.active{background:#591c22;border:2px solid var(--red);color:white}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.control label,.pool-values label{display:block;color:var(--muted);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+input,select{width:100%;min-width:0;background:#0b1016;color:var(--text);border:1px solid #526174;border-radius:7px;padding:8px;font:700 14px system-ui}
+.stepper{display:flex;gap:4px;align-items:center}
+.stepper button{width:34px;flex:0 0 34px}
+.stepper input{text-align:center}
+button{border:1px solid #536174;background:#253140;color:white;border-radius:8px;padding:8px 10px;font-weight:800;cursor:pointer}
+button:active{transform:translateY(1px)}
+button.primary{background:linear-gradient(#e94b50,#a91f2b);border:2px solid #ff5961}
+.roll{width:100%;font-size:20px;padding:15px;margin:9px 0;background:linear-gradient(#e52f38,#94151d);border:2px solid #ff555d;border-radius:12px}
+.special{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:12px}
+.special label{display:flex;align-items:center;gap:5px;color:var(--text)}
+.special input{width:auto;accent-color:var(--red)}
+.pool-list{display:flex;flex-direction:column;gap:6px}
+.pool{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:#0e151d;border:1px solid var(--line);border-radius:9px;padding:8px}
+.pool-name{font-weight:850;font-size:13px}
+.pool-formula{font-size:11px;color:var(--muted);margin-top:2px}
+.pool-values{display:flex;gap:5px;margin-top:7px}
+.pool-values>div{flex:1;min-width:0}
+.pool-values input{padding:5px 6px;font-size:12px}
+.pool-side{display:flex;flex-direction:column;align-items:end;gap:5px}
+.pool-total{font-weight:900;color:var(--gold);font-size:18px}
+.pick{font-size:11px;padding:6px 10px}
+.note{font-size:11px;color:var(--muted);margin-top:7px}
+.hidden{display:none!important}
+.history{display:flex;flex-direction:column;gap:5px}
+.entry{display:flex;justify-content:space-between;gap:8px;padding:7px;background:#0d141b;border:1px solid var(--line);border-radius:7px;font-size:11px}
+.entry b{color:var(--green)}
+@media(max-width:440px){body{padding:6px}.tabs{grid-template-columns:repeat(3,1fr)}.grid2{grid-template-columns:1fr 1fr}.pool{grid-template-columns:1fr auto}.die{width:27px;height:27px}}
+</style>
+</head>
 <body><div class="wrap">
-<header><img class="mark" src="./icon.png" alt="Shadowrun Drache"><div><h1>SHADOWRUN 6 · WÜRFEL</h1><div class="sub">Gemeinsame Spielerpools · 5 &amp; 6 = Erfolge</div></div></header><section class="panel result-panel"><div class="sectionhead"><h2>Gemeinsamer Würfelfeed</h2><span class="muted" id="rollmeta">Noch kein Wurf</span></div><div class="dice" id="dice" aria-live="polite"><div class="empty">Wähle einen Würfelpool.</div></div><div id="glitch-alert" class="glitch-alert" role="status" aria-live="assertive"></div><div class="summary"><div class="stat successstat"><strong id="successes">—</strong><span>Erfolge (5 + 6)</span></div><div class="stat"><strong id="failures">—</strong><span>Keine Erfolge (1–4)</span></div></div></section>
-<section class="panel"><div class="toolbar"><div class="grow"><label>Owlbear-Verbindung</label><div id="connection" class="status warn">Verbinde …</div></div><div class="grow"><label>Dein Spielername</label><input id="character" maxlength="40" placeholder="Charaktername"></div><button id="save" class="primary">Speichern</button></div><div id="syncnote" class="note">In Owlbear werden die Charakterdaten über Spieler-Metadaten mit allen Teilnehmern im Raum geteilt. Außerhalb von Owlbear ist nur der lokale Testmodus verfügbar.</div></section>
-<section class="panel"><div class="sectionhead"><h2>Deine Würfelpools</h2><span class="muted" id="poolcount"></span></div><div class="poollist" id="poollist"></div><div class="toolbar" style="margin-top:9px"><button class="primary" id="addpool">＋ Eigenen Pool</button><button id="rollall">Alle deine Pools würfeln</button></div><div class="note">Fertigkeits-/Attributswerte frei anpassen. Der Pool wird addiert. Situationsmodifikatoren bei Bedarf in einen Wert einrechnen.</div></section>
-<section class="panel"><div class="sectionhead"><h2>Spieler im Raum</h2><span id="roster-count" class="muted"></span></div><div class="roster" id="roster"><div class="empty">Warte auf Owlbear-Spielerliste …</div></div><div class="note">Alle Teilnehmer sehen die gespeicherten Pools der anderen Spieler und können diese würfeln. Bearbeiten kann jeder nur die eigenen Werte.</div></section>
+<header><img class="mark" src="./icon.png" alt="Shadowrun-Drache"><div class="brand"><h1>SHADOWRUN 6 – WÜRFEL</h1><div class="version">Version 1.5.0 · Würfelkonsole</div></div></header>
 
-<section class="panel"><div class="sectionhead"><h2>Letzte Würfe</h2><button class="small" id="clear">Löschen</button></div><div class="history" id="history"><div class="empty">Noch keine Würfe.</div></div></section>
-<div class="foot">SR6-Grundpool: in der Regel Fertigkeit + zugehöriges Attribut. Sonderproben können abweichen.</div>
-</div>
+<section class="panel result-panel">
+ <div class="result-head"><strong id="last-title">Letzter Wurf: Noch kein Wurf</strong><span class="muted" id="roll-time">—</span></div>
+ <div class="dice" id="dice"><span class="muted">Wähle einen Pool oder gib eine Würfelzahl ein.</span></div>
+ <div class="summary"><span><b id="successes">—</b> Erfolge</span><span id="failure-text">— keine Erfolge</span><span id="roll-count" class="muted"></span></div>
+ <div class="alert" id="alert"></div>
+</section>
+
+<nav class="tabs" aria-label="Kategorien">
+ <button class="tab active" data-tab="probe">⚄ Probe</button>
+ <button class="tab" data-tab="allgemein">Allgemein</button>
+ <button class="tab" data-tab="kampf">Kampf</button>
+ <button class="tab" data-tab="rigging">Rigging</button>
+ <button class="tab" data-tab="decking">Decking</button>
+ <button class="tab" data-tab="magie">Magie</button>
+ <button class="tab" data-tab="tools">Tools</button>
+</nav>
+
+<section id="view-probe" class="view">
+ <div class="panel">
+  <div class="section-head"><h2>Würfelprobe</h2><span class="muted" id="selected-source">Freie Probe</span></div>
+  <div class="grid2">
+   <div class="control"><label>Würfelpool</label><div class="stepper"><button data-step="pool" data-delta="-1">−</button><input id="pool" type="number" min="0" max="100" value="6"><button data-step="pool" data-delta="1">+</button></div></div>
+   <div class="control"><label>Schwelle</label><div class="stepper"><button data-step="threshold" data-delta="-1">−</button><input id="threshold" type="number" min="0" max="100" value="0"><button data-step="threshold" data-delta="1">+</button></div></div>
+   <div class="control"><label>Modifikator</label><div class="stepper"><button data-step="modifier" data-delta="-1">−</button><input id="modifier" type="number" min="-100" max="100" value="0"><button data-step="modifier" data-delta="1">+</button></div></div>
+   <div class="control"><label>Aktionsart</label><select id="action"><option>Probe</option><option>Vergleichende Probe</option><option>Angriff</option><option>Verteidigung</option><option>Schadenswiderstand</option></select></div>
+  </div>
+  <div class="special">
+   <label><input id="edge" type="checkbox"> Edge: 6 = 2 Erfolge</label>
+   <label><input id="glitch-check" type="checkbox" checked> Patzer prüfen</label>
+  </div>
+  <button class="roll primary" id="roll">⚄ WÜRFELN</button>
+  <div class="note">Du kannst den Würfelpool jederzeit direkt überschreiben. Ein ausgewählter Regel-Pool dient nur als Ausgangswert.</div>
+ </div>
+ <div class="panel"><div class="section-head"><h2>Wurfprotokoll</h2><button id="clear-log">Leeren</button></div><div class="history" id="history"><div class="muted">Noch keine Würfe.</div></div></div>
+</section>
+
+<section id="view-allgemein" class="view hidden"><div class="panel"><div class="section-head"><h2>Allgemeine Proben</h2><span class="muted">Grundregelwerk</span></div><div class="pool-list" id="list-allgemein"></div></div></section>
+<section id="view-kampf" class="view hidden"><div class="panel"><div class="section-head"><h2>Kampf</h2><span class="muted">Grundregelwerk</span></div><div class="pool-list" id="list-kampf"></div></div></section>
+<section id="view-rigging" class="view hidden"><div class="panel"><div class="section-head"><h2>Rigging</h2><span class="muted">Grundregelwerk S. 196–201, 330</span></div><div class="pool-list" id="list-rigging"></div></div></section>
+<section id="view-decking" class="view hidden"><div class="panel"><div class="section-head"><h2>Decking & Matrix</h2><span class="muted">Grundregelwerk S. 178–185</span></div><div class="pool-list" id="list-decking"></div></div></section>
+<section id="view-magie" class="view hidden"><div class="panel"><div class="section-head"><h2>Magie</h2><span class="muted">Grundregelwerk S. 139, 163</span></div><div class="pool-list" id="list-magie"></div></div></section>
+
+<section id="view-tools" class="view hidden"><div class="panel"><div class="section-head"><h2>Tools & Einstellungen</h2></div>
+ <div class="control"><label>Spielername</label><input id="player-name" maxlength="40" placeholder="Charaktername"></div>
+ <div class="control" style="margin-top:8px"><label>Eigene freie Probe</label><input id="custom-name" placeholder="z. B. Verfolgungsprobe"></div>
+ <div class="grid2" style="margin-top:8px"><div class="control"><label>Wert 1</label><input id="custom-a" placeholder="Fertigkeit"></div><div class="control"><label>Wert 2</label><input id="custom-b" placeholder="Attribut"></div></div>
+ <button id="add-custom" style="margin-top:8px">＋ Eigene Probe hinzufügen</button><div class="pool-list" id="list-custom" style="margin-top:8px"></div>
+ <div class="note">Eigene Proben und eingetragene Werte werden lokal in diesem Browser gespeichert.</div>
+ </div></section>
+
 <script type="module">
 import OBR from "https://esm.sh/@owlbear-rodeo/sdk@3.1.0";
-const KEY="com.shadowrun6.dice/pools", LOCAL="sr6-owlbear-pools-v12";
-const defaults=[
-["Wahrnehmung","Wahrnehmung","Intuition"],["Heimlichkeit","Heimlichkeit","Geschicklichkeit"],["Feuerwaffen","Feuerwaffen","Geschicklichkeit"],["Nahkampf","Nahkampf","Geschicklichkeit"],
-["Verteidigung","Reaktion","Intuition"],["Schadenswiderstand","Konstitution","Konstitution"],["Einschüchtern","Einschüchtern","Charisma"],["Überreden","Überreden","Charisma"],
-["Elektronik","Elektronik","Logik"],["Hacking","Hacking","Logik"],["Mechanik","Mechanik","Logik"],["Steuern","Steuern","Reaktion"]];
-const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const num=v=>Math.max(0,Math.min(100,Number.parseInt(v,10)||0));
-let pools=[],rolls=[],party=[],selfId=null,selfName="Spieler",obrReady=false,saveTimer=null;
-const total=p=>Math.max(1,Math.min(100,num(p.left)+num(p.right)));
-function starter(){return defaults.map((x,i)=>({id:"d"+i,name:x[0],leftName:x[1],left:0,rightName:x[2],right:0}))}
-function normalizePool(p){return {id:String(p.id||crypto.randomUUID()),name:String(p.name||"Probe"),leftName:String(p.leftName||"Wert 1"),left:num(p.left),rightName:String(p.rightName||"Wert 2"),right:num(p.right)}}
-function renderPools(){
- $("poollist").replaceChildren();$("poolcount").textContent=pools.length+" Pools";
- pools.forEach(p=>{const el=document.createElement("div");el.className="poolcard";el.innerHTML=`<div class="pooltop"><div class="pooltitle">${esc(p.name)}</div><div class="pooltotal">${total(p)} W</div></div>
- <div class="fields"><div class="field"><label>Fertigkeit / Wert 1</label><input data-id="${esc(p.id)}" data-key="leftName" value="${esc(p.leftName)}"></div><div class="field"><label>Stufe</label><input type="number" min="0" max="100" data-id="${esc(p.id)}" data-key="left" value="${num(p.left)}"></div><div class="field"><label>Attribut / Wert 2</label><input data-id="${esc(p.id)}" data-key="rightName" value="${esc(p.rightName)}"></div><div class="field"><label>Stufe</label><input type="number" min="0" max="100" data-id="${esc(p.id)}" data-key="right" value="${num(p.right)}"></div></div>
- <div class="poolactions"><button class="primary rollpool" data-roll="${esc(p.id)}">⚄ ${total(p)} Würfel würfeln</button><button class="small" data-rename="${esc(p.id)}">✎</button><button class="small" data-delete="${esc(p.id)}">✕</button></div>`;$("poollist").append(el)});
-}
-function persistLocal(){try{localStorage.setItem(LOCAL,JSON.stringify({name:$("character").value,pools}))}catch{}}
-function classify(values){
- const successes=values.filter(x=>x>=5).length;
- const ones=values.filter(x=>x===1).length;
- const isGlitch=ones>values.length/2;
- const critical=isGlitch&&successes===0;
- return {successes,ones,isGlitch,critical};
-}
-function showRoll(result){
- const values=result.dice||[];const verdict=classify(values);
- $("dice").replaceChildren();values.forEach(v=>{const d=document.createElement("div");d.className="die"+(v>=5?" success":"")+(v===1&&verdict.isGlitch?" glitch-one":"");d.textContent=v;d.title=v>=5?"Erfolg":(v===1?"1":"Kein Erfolg");$("dice").append(d)});
- $("successes").textContent=verdict.successes;$("failures").textContent=values.length-verdict.successes;
- $("rollmeta").textContent=`${result.player} · ${result.pool} · ${values.length} Würfel`;
- const alert=$("glitch-alert");alert.className="glitch-alert show "+(verdict.critical?"critical":verdict.isGlitch?"glitch":"normal");
- alert.textContent=verdict.critical?"⚠ KRITISCHER PATZER – mehr als die Hälfte 1en, kein Erfolg!":verdict.isGlitch?"⚠ PATZER – mehr als die Hälfte der Würfel zeigen eine 1.":"Kein Patzer";
-}
-async function roll(n,label){
- n=Math.max(1,Math.min(100,num(n)));
- const values=Array.from({length:n},()=>crypto.getRandomValues(new Uint32Array(1))[0]%6+1);
- const verdict=classify(values);
- const result={type:"SR6_DICE_ROLL",id:crypto.randomUUID(),player:$("character").value.trim()||selfName,pool:label,dice:values,successes:verdict.successes,ones:verdict.ones,isGlitch:verdict.isGlitch,critical:verdict.critical,timestamp:Date.now()};
- showRoll(result);
- rolls.unshift({label:`${result.player} · ${label}`,n,successes:verdict.successes,ones:verdict.ones,isGlitch:verdict.isGlitch,critical:verdict.critical,time:new Date().toLocaleTimeString("de-DE"),dice:values,remote:false});renderHistory();
- if(obrReady){try{await OBR.broadcast.sendMessage("com.shadowrun6.dice/rolls",result)}catch(e){console.warn("Würfelergebnis konnte nicht übertragen werden",e)}}
-}
-function renderHistory(){
- const el=$("history");el.replaceChildren();
- if(!rolls.length){el.innerHTML='<div class="empty">Noch keine Würfe.</div>';return}
- rolls.slice(0,20).forEach(r=>{
-  const e=document.createElement("div");e.className="entry";
-  const a=document.createElement("span");a.textContent=`${r.label} · ${r.n} W · ${r.time}${r.remote?" · Raum":""}`;
-  const b=document.createElement("b");b.textContent=r.critical?"KRITISCHER PATZER":r.isGlitch?"PATZER":r.successes+" Erfolge";if(r.critical)b.style.color="#ff9da5";else if(r.isGlitch)b.style.color="#ffd18b";e.append(a,b);
-  if(r.dice){const details=document.createElement("div");details.style.cssText="flex-basis:100%;font-size:11px;color:#a8b3c2;margin-top:3px";details.textContent="Würfel: "+r.dice.join(", ");e.style.flexWrap="wrap";e.append(details)}
-  el.append(e)
+const $=id=>document.getElementById(id);
+const catalog={
+ allgemein:[
+  ["Wahrnehmung","Wahrnehmung + Intuition","Wahrnehmung","Intuition"],
+  ["Heimlichkeit","Heimlichkeit + Geschicklichkeit","Heimlichkeit","Geschicklichkeit"],
+  ["Einschüchtern","Einschüchtern + Charisma","Einschüchtern","Charisma"],
+  ["Überreden","Überreden + Charisma","Überreden","Charisma"],
+  ["Elektronik","Elektronik + Logik","Elektronik","Logik"],
+  ["Mechanik","Mechanik + Logik","Mechanik","Logik"],
+  ["Athletik","Athletik + Geschicklichkeit","Athletik","Geschicklichkeit"]
+ ],
+ kampf:[
+  ["Fernkampfangriff","Fernkampf-Fertigkeit + Geschicklichkeit","Fernkampf","Geschicklichkeit"],
+  ["Nahkampfangriff","Nahkampf + Geschicklichkeit","Nahkampf","Geschicklichkeit"],
+  ["Verteidigung","Verteidigungswert gemäß Situation","Verteidigung","Wert"],
+  ["Schadenswiderstand","Konstitution + relevante Panzerung","Konstitution","Panzerung"],
+  ["Waffenloser Kampf (astral)","Astral + Willenskraft","Astral","Willenskraft"]
+ ],
+ rigging:[
+  ["Handlingprobe (manuell / AR)","Steuern + Reaktion","Steuern","Reaktion"],
+  ["Handlingprobe (hineingesprungen / VR)","Steuern + Intuition","Steuern","Intuition"],
+  ["Fahrzeugangriff","Steuern + Sensor","Steuern","Sensor"],
+  ["Fahrzeug-Verteidigungswert","Steuern + Panzerung","Steuern","Panzerung"],
+  ["Drohnenangriff (autonom)","Waffen-Zielerfassung + Sensor","Zielerfassung","Sensor"],
+  ["Drohnenverteidigung (autonom)","Ausweichen + Pilot","Ausweichen","Pilot"],
+  ["Drohnen-Wahrnehmung","Clearsight + Sensor","Clearsight","Sensor"],
+  ["Drohnen-Heimlichkeit","Stealth + Pilot","Stealth","Pilot"]
+ ],
+ decking:[
+  ["Brute Force / Sondieren","Cracken + Logik","Cracken","Logik"],
+  ["Datei cracken","Cracken + Logik","Cracken","Logik"],
+  ["Matrixwahrnehmung","Computer + Intuition","Computer","Intuition"],
+  ["Elektronische Kriegsführung","Elektronische Kriegsführung + Logik","Elektronische Kriegsführung","Logik"],
+  ["Ausstöpseln","Elektronik + Willenskraft","Elektronik","Willenskraft"],
+  ["Matrixverteidigung","Logik + Intuition","Logik","Intuition"]
+ ],
+ magie:[
+  ["Spruchzauberei","Hexerei + Magie","Hexerei","Magie"],
+  ["Astralkampf – Angriffswert","Magie + Traditionsattribut","Magie","Traditionsattribut"],
+  ["Astralkampf – Verteidigungswert","Intuition + natürliche Panzerung + Panzerungseffekte","Intuition","Panzerung"],
+  ["Astralkampf – waffenlos","Astral + Willenskraft","Astral","Willenskraft"],
+  ["Waffenfokus","Nahkampf + Willenskraft","Nahkampf","Willenskraft"],
+  ["Astralkampf – Schadenswiderstand","Willenskraft","Willenskraft","—"]
+ ]
+};
+let values=JSON.parse(localStorage.getItem("sr6-console-v150")||"{}");
+let history=[];
+let currentLabel="Freie Probe",obrReady=false,playerName=localStorage.getItem("sr6-player-name")||"";
+$("player-name").value=playerName;
+function save(){localStorage.setItem("sr6-console-v150",JSON.stringify(values));}
+function val(key){return Math.max(0,Math.min(100,parseInt(values[key]??0,10)||0));}
+function total(key){let p=catalogKey(key);return p?val(key+"a")+val(key+"b"):0}
+function catalogKey(key){for(const [cat,arr] of Object.entries(catalog))if(arr.some((p,i)=>cat+"-"+i===key))return cat;return null}
+function renderCategory(cat){
+ const host=$("list-"+cat);host.replaceChildren();
+ catalog[cat].forEach((p,i)=>{
+  const key=cat+"-"+i;const card=document.createElement("div");card.className="pool";
+  const left=document.createElement("div");
+  const name=document.createElement("div");name.className="pool-name";name.textContent=p[0];
+  const formula=document.createElement("div");formula.className="pool-formula";formula.textContent=p[1];
+  const fields=document.createElement("div");fields.className="pool-values";
+  [[p[2],"a"],[p[3],"b"]].forEach(([label,suffix])=>{const box=document.createElement("div");const l=document.createElement("label");l.textContent=label;const inp=document.createElement("input");inp.type="number";inp.min="0";inp.max="100";inp.value=val(key+suffix);inp.dataset.key=key+suffix;inp.setAttribute("aria-label",label);box.append(l,inp);fields.append(box)});
+  left.append(name,formula,fields);
+  const side=document.createElement("div");side.className="pool-side";const count=document.createElement("div");count.className="pool-total";count.textContent=(val(key+"a")+val(key+"b"))+" W";
+  const pick=document.createElement("button");pick.className="pick primary";pick.textContent="Auswählen";pick.onclick=()=>selectPool(key,p[0]);
+  side.append(count,pick);card.append(left,side);host.append(card);
+  fields.addEventListener("input",e=>{if(!e.target.dataset.key)return;values[e.target.dataset.key]=Math.max(0,Math.min(100,parseInt(e.target.value,10)||0));count.textContent=(val(key+"a")+val(key+"b"))+" W";save()});
  });
 }
-function renderRoster(){
- const el=$("roster");el.replaceChildren();const all=[{id:selfId,name:selfName,metadata:{[KEY]:{name:$("character").value||selfName,pools}}},...party.filter(p=>p.id!==selfId)];
- $("roster-count").textContent=all.length+" Spieler";
- if(!obrReady){el.innerHTML='<div class="empty">Lokaler Testmodus – verbinde die Extension in einem Owlbear-Raum, um Spieler zu synchronisieren.</div>';return}
- if(!all.length){el.innerHTML='<div class="empty">Noch keine weiteren Spieler im Raum.</div>';return}
- all.forEach(pl=>{
-  const data=pl.metadata?.[KEY];const pname=data?.name||pl.name||"Unbenannter Spieler";const list=Array.isArray(data?.pools)?data.pools:[];
-  const card=document.createElement("div");card.className="playercard";
-  const head=document.createElement("div");head.className="playerhead";const title=document.createElement("div");title.className="playername";title.textContent=pname+(pl.id===selfId?" (du)":"");const count=document.createElement("span");count.className="muted";count.textContent=list.length+" Pools";head.append(title,count);card.append(head);
-  if(!list.length){const empty=document.createElement("div");empty.className="note";empty.textContent="Noch keine Würfelpools gespeichert.";card.append(empty)}
-  else{const grid=document.createElement("div");grid.className="playerpools";list.forEach(raw=>{const p=normalizePool(raw);const item=document.createElement("div");item.className="remote-pool";const name=document.createElement("span");name.textContent=p.name;const val=document.createElement("b");val.textContent=total(p)+" W";const btn=document.createElement("button");btn.textContent="Würfeln";btn.onclick=()=>roll(total(p),pname+" · "+p.name);item.append(name,val,btn);grid.append(item)});card.append(grid)}
-  el.append(card);
- });
+function selectPool(key,label){const n=val(key+"a")+val(key+"b");$("pool").value=n;$("modifier").value=0;currentLabel=label;$("selected-source").textContent=label;showTab("probe");}
+function showTab(tab){document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".view").forEach(v=>v.classList.add("hidden"));$("view-"+tab).classList.remove("hidden");}
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+document.querySelectorAll("[data-step]").forEach(b=>b.onclick=()=>{const id=b.dataset.step;const input=$(id);input.value=Math.max(id==="modifier"?-100:0,Math.min(100,(parseInt(input.value,10)||0)+Number(b.dataset.delta)));});
+function renderResult(r){
+ $("last-title").textContent="Letzter Wurf: "+r.label+" · "+r.n+"W → "+r.successes+" Erfolge";
+ $("roll-time").textContent=r.time;$("dice").replaceChildren();
+ r.dice.forEach(n=>{const d=document.createElement("span");d.className="die"+(n>=5?" success":"")+(n===1&&r.glitch?" one":"");d.textContent=n;$("dice").append(d)});
+ $("successes").textContent=r.successes;$("failure-text").textContent=(r.n-r.successes)+" keine Erfolge";$("roll-count").textContent=r.player;
+ $("alert").className="alert"+(r.critical?" critical":r.glitch?" glitch":"");$("alert").textContent=r.critical?"KRITISCHER PATZER":r.glitch?"PATZER":"";
 }
-async function syncOwn(){
- persistLocal();
- if(!obrReady)return;
- const payload={name:$("character").value.trim()||selfName,pools:pools.map(normalizePool),updatedAt:Date.now()};
- try{await OBR.player.setMetadata({[KEY]:payload});$("connection").textContent="Verbunden · synchronisiert";$("connection").className="status ok";renderRoster()}
- catch(e){$("connection").textContent="Sync fehlgeschlagen";$("connection").className="status warn";$("syncnote").textContent="Owlbear konnte deine Spieler-Metadaten nicht speichern: "+(e?.message||e)}
+function roll(){
+ const n=Math.max(0,Math.min(100,parseInt($("pool").value,10)||0)+ (parseInt($("modifier").value,10)||0));
+ const dice=Array.from({length:n},()=>crypto.getRandomValues(new Uint32Array(1))[0]%6+1);
+ const successes=dice.reduce((s,x)=>s+(x>=5?($("edge").checked&&x===6?2:1):0),0);
+ const ones=dice.filter(x=>x===1).length;const glitch=$("glitch-check").checked&&n>0&&ones>n/2;const critical=glitch&&successes===0;
+ const r={label:currentLabel==="Freie Probe"?$("action").value:currentLabel,n,successes,dice,glitch,critical,player:$("player-name").value||playerName||"Spieler",time:new Date().toLocaleTimeString("de-DE")};
+ renderResult(r);history.unshift(r);history=history.slice(0,20);renderHistory();
+ if(obrReady)OBR.broadcast.sendMessage("com.shadowrun6.dice/rolls",{type:"SR6_DICE_ROLL",...r,timestamp:Date.now()}).catch(()=>{});
 }
-function scheduleSync(){persistLocal();clearTimeout(saveTimer);saveTimer=setTimeout(syncOwn,250)}
-$("poollist").addEventListener("input",e=>{const t=e.target,p=pools.find(x=>x.id===t.dataset.id),k=t.dataset.key;if(!p||!k)return;p[k]=(k==="left"||k==="right")?num(t.value):t.value;const c=t.closest(".poolcard");c.querySelector(".pooltitle").textContent=p.name;c.querySelector(".pooltotal").textContent=total(p)+" W";c.querySelector(".rollpool").textContent="⚄ "+total(p)+" Würfel würfeln";scheduleSync()});
-$("poollist").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.roll){const p=pools.find(x=>x.id===b.dataset.roll);if(p)roll(total(p),p.name);return}if(b.dataset.delete){pools=pools.filter(x=>x.id!==b.dataset.delete);renderPools();scheduleSync();return}if(b.dataset.rename){const p=pools.find(x=>x.id===b.dataset.rename);const v=prompt("Name des Würfelpools",p?.name||"");if(v?.trim()){p.name=v.trim().slice(0,50);renderPools();scheduleSync()}}});
-$("addpool").onclick=()=>{pools.push({id:crypto.randomUUID(),name:"Neuer Würfelpool",leftName:"Fertigkeit",left:0,rightName:"Attribut",right:0});renderPools();scheduleSync()};
-$("rollall").onclick=()=>pools.forEach(p=>roll(total(p),p.name));
-$("save").onclick=syncOwn;
-$("character").addEventListener("input",()=>{selfName=$("character").value||selfName;renderRoster();scheduleSync()});
-$("clear").onclick=()=>{rolls=[];renderHistory()};
-function loadLocal(){try{const d=JSON.parse(localStorage.getItem(LOCAL)||"null");if(d){$("character").value=d.name||"";if(Array.isArray(d.pools))return d.pools.map(normalizePool)}}catch{}return starter()}
-pools=loadLocal();renderPools();renderHistory();renderRoster();
-if(OBR.isAvailable){
- OBR.onReady(async()=>{
-  try{
-   obrReady=true;
-   OBR.broadcast.onMessage("com.shadowrun6.dice/rolls",(event)=>{
-    const data=event.data;
-    if(!data||data.type!=="SR6_DICE_ROLL"||!Array.isArray(data.dice)||data.dice.length>100)return;
-    const values=data.dice.map(v=>Number(v)).filter(v=>Number.isInteger(v)&&v>=1&&v<=6);
-    if(values.length!==data.dice.length)return;
-    const verdict=classify(values);
-    const remote={...data,dice:values,successes:verdict.successes,ones:verdict.ones,isGlitch:verdict.isGlitch,critical:verdict.critical};
-    showRoll(remote);
-    rolls.unshift({label:`${remote.player||"Spieler"} · ${remote.pool||"Probe"}`,n:values.length,successes:verdict.successes,ones:verdict.ones,isGlitch:verdict.isGlitch,critical:verdict.critical,time:new Date(remote.timestamp||Date.now()).toLocaleTimeString("de-DE"),dice:values,remote:true});
-    rolls=rolls.slice(0,20);renderHistory();
-   });selfId=await OBR.player.getId();selfName=await OBR.player.getName()||"Spieler";
-   const mine=await OBR.player.getMetadata();const own=mine?.[KEY];
-   if(own&&Array.isArray(own.pools)){pools=own.pools.map(normalizePool);$("character").value=own.name||selfName;renderPools()}
-   else{$("character").value=$("character").value||selfName;await syncOwn()}
-   $("connection").textContent="Verbunden · Owlbear-Raum";$("connection").className="status ok";
-   const refresh=async players=>{party=players||[];renderRoster()};
-   await refresh(await OBR.party.getPlayers());
-   OBR.party.onChange(refresh);
-   OBR.player.onChange(async p=>{selfName=await OBR.player.getName()||selfName;const m=await OBR.player.getMetadata();if(m?.[KEY]&&Array.isArray(m[KEY].pools)){pools=m[KEY].pools.map(normalizePool);$("character").value=m[KEY].name||selfName;renderPools();renderRoster()}});
-   OBR.room.onMetadataChange(()=>{}); // Raum-Events werden nicht für Charakterdaten benötigt; Spieler-Metadaten liefern den Sync.
-   renderRoster();
-  }catch(e){$("connection").textContent="Owlbear-Sync nicht verfügbar";$("connection").className="status warn";$("syncnote").textContent="Fehler bei der Initialisierung: "+(e?.message||e)}
- });
-}else{$("connection").textContent="Lokaler Testmodus";$("connection").className="status warn"}
-</script></body></html>
+function renderHistory(){const el=$("history");el.replaceChildren();if(!history.length){el.textContent="Noch keine Würfe.";return}history.forEach(r=>{const e=document.createElement("div");e.className="entry";const a=document.createElement("span");a.textContent=r.player+" · "+r.label+" · "+r.n+"W";const b=document.createElement("b");b.textContent=r.critical?"KRITISCHER PATZER":r.glitch?"PATZER":r.successes+" Erfolge";e.append(a,b);el.append(e)})}
+$("roll").onclick=roll;$("clear-log").onclick=()=>{history=[];renderHistory()};
+$("player-name").addEventListener("input",()=>{playerName=$("player-name").value;localStorage.setItem("sr6-player-name",playerName)});
+$("add-custom").onclick=()=>{const name=$("custom-name").value.trim();if(!name)return;const id="custom-"+Date.now();values[id]={name,a:0,b:0,left:$("custom-a").value,right:$("custom-b").value};save();renderCustom();};
+function renderCustom(){const host=$("list-custom");host.replaceChildren();Object.entries(values).filter(([k,v])=>k.startsWith("custom-")&&v.name).forEach(([k,v])=>{const b=document.createElement("button");b.textContent=v.name+" · Auswählen";b.onclick=()=>{currentLabel=v.name;$("selected-source").textContent=v.name;$("pool").value=0;showTab("probe")};host.append(b)})}
+Object.keys(catalog).forEach(renderCategory);renderCustom();
+if(OBR.isAvailable){OBR.onReady(async()=>{try{obrReady=true;playerName=await OBR.player.getName()||playerName;$("player-name").value=playerName;OBR.broadcast.onMessage("com.shadowrun6.dice/rolls",ev=>{const d=ev.data;if(!d||d.type!=="SR6_DICE_ROLL"||!Array.isArray(d.dice))return;const dice=d.dice.filter(x=>Number.isInteger(x)&&x>=1&&x<=6);if(dice.length!==d.dice.length)return;const ones=dice.filter(x=>x===1).length;const successes=dice.reduce((s,x)=>s+(x>=5?1:0),0);const r={...d,dice,n:dice.length,successes,glitch:ones>dice.length/2,critical:ones>dice.length/2&&successes===0,time:new Date(d.timestamp||Date.now()).toLocaleTimeString("de-DE")};renderResult(r);history.unshift(r);history=history.slice(0,20);renderHistory()})}catch(e){console.warn(e)}})}
+</script>
+</div></body></html>
