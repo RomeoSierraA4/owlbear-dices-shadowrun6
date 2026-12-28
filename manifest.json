@@ -1,9 +1,9 @@
 {
   "name": "Shadowrun 6 Würfel",
-  "version": "1.4.3",
+  "version": "1.4.4",
   "manifest_version": 1,
-  "description": "Shadowrun 6 Würfel mit Spielerpools und Patzererkennung.",
-  "author": "Shadowrun 6",
+  "description": "SR6-Spielerpools, gemeinsamer Live-Würfelfeed und Patzer-/kritische-Patzer-Erkennung.",
+  "author": "Custom extension",
   "action": {
     "title": "SR6 Würfel",
     "icon": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/icon.png",
