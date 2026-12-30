@@ -76,7 +76,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  </div>
 </section>
 </div>
-<div class="buildstamp">Version <strong>2.1.1</strong> · Würfeltool repariert</div>
+<div class="buildstamp">Version <strong>2.1.2</strong> · Charakterdatenbank mit Dateiimport</div>
 <script>
 const $=id=>document.getElementById(id);
 window.characters=[];window.databaseCharacters=[];
@@ -146,7 +146,7 @@ $("showdice").type="button";
 $("showinitiative").type="button";$("showattack").type="button";
 $("showdice").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("characters");});
 $("showinitiative").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("initiative");});$("showattack").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("attack");});$("showdatabase").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("database");});
-$("createDatabaseCharacter").addEventListener("click",()=>{const c=makeCharacter("");databaseCharacters.push(c);characters.push(JSON.parse(JSON.stringify(c)));activeChar=characters.length-1;activeSub="allgemein";localStorage.setItem(DATABASE_KEY,JSON.stringify(databaseCharacters));persistCharacters();showMain("characters");renderCharacters();});
+$("createDatabaseCharacter").addEventListener("click",()=>{const c=makeCharacter("Neuer Charakter");databaseCharacters.push(c);databaseEditId=c.id;saveDatabaseEdit();renderDatabase();renderDatabaseEditor(c.id);});
 document.addEventListener("click",ev=>{
  const button=ev.target.closest("button");
  if(!button)return;
@@ -175,12 +175,36 @@ function renderDatabase(){
  });
  if(databaseEditId)renderDatabaseEditor(databaseEditId);
 }
+function normalizeImportedCharacter(data,existingId){
+ if(!data||typeof data!=="object"||Array.isArray(data))throw new Error("Die JSON-Datei enthält kein Charakterobjekt.");
+ const source=data.character&&typeof data.character==="object"?data.character:data;
+ const base=makeCharacter(source.name||"Importierter Charakter");
+ const out={...base,...source,id:existingId};
+ out.attrs={...base.attrs,...(source.attrs||source.attributes||{})};
+ out.skills=Array.isArray(source.skills)?source.skills.map(x=>typeof x==="string"?({name:x,value:0}):({name:String(x.name||""),value:Math.max(0,Number(x.value??x.rating)||0)})):[];
+ out.physicalDamage=Array.isArray(source.physicalDamage)?source.physicalDamage:Array(10).fill(false);
+ out.mentalDamage=Array.isArray(source.mentalDamage)?source.mentalDamage:Array(10).fill(false);
+ out.weapons=Array.isArray(source.weapons)?source.weapons:[];
+ return out;
+}
 function renderDatabaseEditor(id){
  const ch=databaseCharacters.find(x=>x.id===id);if(!ch)return;databaseEditId=id;
  const host=$("databaseEditor");host.replaceChildren();host.classList.remove("hidden");
  const heading=document.createElement("div");heading.className="row between";const h=document.createElement("h2");h.textContent="Charakter bearbeiten";const close=document.createElement("button");close.textContent="Schließen";close.onclick=()=>{databaseEditId=null;host.classList.add("hidden");host.replaceChildren();};heading.append(h,close);host.append(heading);
  function field(label,key,value,min=0){const wrap=document.createElement("div");wrap.className="field";const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.type="number";input.min=min;input.value=Number(value||0);input.onchange=()=>{ch[key]=Math.max(min,Number(input.value)||0);saveDatabaseEdit();};wrap.append(l,input);return wrap;}
  const nameWrap=document.createElement("div");nameWrap.className="field";const nl=document.createElement("label");nl.textContent="Charaktername";const ni=document.createElement("input");ni.value=ch.name||"";ni.onchange=()=>{ch.name=ni.value.trim();saveDatabaseEdit();renderDatabase();renderDatabaseEditor(id);};nameWrap.append(nl,ni);host.append(nameWrap);
+ const importBox=document.createElement("div");importBox.className="panel section";
+ const importTitle=document.createElement("h3");importTitle.textContent="Charakterbogen importieren";importBox.append(importTitle);
+ const importNote=document.createElement("div");importNote.className="note";importNote.textContent="JSON-Datei vollständig laden oder ein digitales PDF auslesen. Erkannte PDF-Werte kannst du vor dem Übernehmen kontrollieren.";importBox.append(importNote);
+ const importActions=document.createElement("div");importActions.className="actions section";
+ const jsonInput=document.createElement("input");jsonInput.type="file";jsonInput.accept=".json,application/json";jsonInput.className="hidden";
+ const jsonButton=document.createElement("button");jsonButton.type="button";jsonButton.textContent="JSON hochladen";jsonButton.onclick=()=>jsonInput.click();
+ const pdfInput=document.createElement("input");pdfInput.type="file";pdfInput.accept=".pdf,application/pdf";pdfInput.className="hidden";
+ const pdfButton=document.createElement("button");pdfButton.type="button";pdfButton.textContent="PDF hochladen";pdfButton.onclick=()=>pdfInput.click();
+ const importStatus=document.createElement("span");importStatus.className="note";importStatus.textContent="Noch keine Datei ausgewählt.";
+ jsonInput.onchange=async()=>{const file=jsonInput.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());const imported=normalizeImportedCharacter(data,ch.id);Object.assign(ch,imported);ch.id=id;databaseEditId=id;saveDatabaseEdit();renderDatabase();renderDatabaseEditor(id);alert("JSON-Charakter erfolgreich importiert.");}catch(err){alert("JSON-Import fehlgeschlagen: "+(err?.message||err));}finally{jsonInput.value="";}};
+ pdfInput.onchange=async()=>{const file=pdfInput.files?.[0];if(!file)return;importStatus.textContent="PDF wird gelesen …";try{const pdfjs=await import("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs");pdfjs.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs";const pdf=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;let pages=[];for(let n=1;n<=pdf.numPages;n++){const page=await pdf.getPage(n),content=await page.getTextContent();pages.push(content.items.map(x=>x.str).join(" "));}const raw=pages.join("\n").replace(/\s+/g," ").trim();if(raw.length<30)throw new Error("Kein maschinenlesbarer Text gefunden; Scan-PDFs werden nicht automatisch erkannt.");pendingPdfImport=parseCharacterPdf(raw,file.name);pendingDatabaseImportId=id;showPdfImportPreview(pendingPdfImport);importStatus.textContent=file.name+" · Importwerte unten prüfen.";const preview=$("importPreview");importBox.append(preview);preview.classList.remove("hidden");}catch(err){importStatus.textContent="PDF-Import fehlgeschlagen: "+(err?.message||err);}finally{pdfInput.value="";}};
+ importActions.append(jsonButton,pdfButton,jsonInput,pdfInput);importBox.append(importActions,importStatus);host.append(importBox);
  const attrs=document.createElement("div");attrs.className="grid3 section";ATTRS.forEach(a=>{const w=document.createElement("div");w.className="field";const l=document.createElement("label");l.textContent=a;const inp=document.createElement("input");inp.type="number";inp.min=0;inp.value=attr(ch,a);inp.onchange=()=>{ch.attrs=ch.attrs||{};ch.attrs[a]=Math.max(0,Number(inp.value)||0);saveDatabaseEdit();};w.append(l,inp);attrs.append(w)});host.append(attrs);
  const extras=document.createElement("div");extras.className="grid2 section";[["Panzerung","armor"],["Toxinschutz","toxinProtection"],["Overwatch-Wert (OS)","overwatch"],["Riggerkontrolle (Stufe)","riggerControl"],["Riggerkonsole (Gerätestufe)","consoleRating"],["Initiativwürfel physisch","physicaldice"],["Initiativwürfel Rigging","riggingdice"],["Initiativwürfel Matrix","matrixdice"],["Initiativwürfel Astral","astraldice"],["Magie","magic"],["Resonanz","resonance"],["Überzähliger Schaden","extraPhysical"]].forEach(([label,key])=>extras.append(field(label,key,ch[key])));host.append(extras);
  const skills=document.createElement("div");skills.className="section";const sh=document.createElement("div");sh.className="row between";const st=document.createElement("h2");st.textContent="Fertigkeiten";const add=document.createElement("button");add.textContent="+ Fertigkeit";add.onclick=()=>{ch.skills=ch.skills||[];ch.skills.push({name:"",value:0});saveDatabaseEdit();renderDatabaseEditor(id);};sh.append(st,add);skills.append(sh);
@@ -353,7 +377,7 @@ $("runAttack").onclick=()=>{
 };
 
 // PDF-Import: extrahiert Text aus digital erstellten PDFs. Werte werden erst nach Vorschau übernommen.
-let pendingPdfImport=null;
+let pendingPdfImport=null;let pendingDatabaseImportId=null;
 $("importPdfBtn").onclick=()=>$("importPdfFile").click();
 $("importPdfFile").addEventListener("change",async e=>{
  const file=e.target.files?.[0]; if(!file)return;
@@ -447,10 +471,12 @@ function showPdfImportPreview(data){
  $("importFound").textContent=count+" Wert(e) erkannt";
  $("importPreview").classList.remove("hidden");
 }
-$("cancelImport").onclick=()=>{$("importPreview").classList.add("hidden");pendingPdfImport=null};
+$("cancelImport").onclick=()=>{$("importPreview").classList.add("hidden");pendingPdfImport=null;pendingDatabaseImportId=null};
 $("applyImport").onclick=()=>{
  if(!pendingPdfImport)return;
- const ch=active(),fields=$("importFields");
+ const ch=pendingDatabaseImportId?databaseCharacters.find(x=>x.id===pendingDatabaseImportId):active(),fields=$("importFields");
+ if(!ch){alert("Der Zielcharakter wurde nicht gefunden.");return;}
+ ch.attrs=ch.attrs||{};ch.skills=ch.skills||[];
  fields.querySelectorAll("input").forEach(inp=>{
   const v=inp.value.trim();if(v==="")return;
   if(inp.dataset.key==="name")ch.name=v;
@@ -462,10 +488,11 @@ $("applyImport").onclick=()=>{
  });
  const total=10+Math.min(20,ch.extraPhysical||0);
  ch.physicalDamage=Array.from({length:total},(_,i)=>!!ch.physicalDamage?.[i]);
- renderCharacters();renderPoolList();
+ if(pendingDatabaseImportId){saveDatabaseEdit();renderDatabase();renderDatabaseEditor(pendingDatabaseImportId);}
+ else {renderCharacters();renderPoolList();}
  $("importPreview").classList.add("hidden");
- $("importStatus").textContent="Import übernommen: "+pendingPdfImport.fileName;
- pendingPdfImport=null;
+ const status=$("importStatus");if(status)status.textContent="Import übernommen: "+pendingPdfImport.fileName;
+ pendingPdfImport=null;pendingDatabaseImportId=null;
 };
 
 const themeToggle=$("themeToggle");const storedTheme=localStorage.getItem("sr6-theme-mode")||"dark";document.body.classList.toggle("light",storedTheme==="light");if(themeToggle){themeToggle.checked=storedTheme==="light";themeToggle.addEventListener("change",()=>{const mode=themeToggle.checked?"light":"dark";document.body.classList.toggle("light",mode==="light");localStorage.setItem("sr6-theme-mode",mode)});}
