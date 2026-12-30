@@ -1,9 +1,9 @@
 {
   "manifest_version": 1,
   "name": "Shadowrun 6 Charakterwürfel",
-  "version": "2.1.2",
+  "version": "2.1.4",
   "author": "Romeo Sierra A4",
-  "description": "Shadowrun 6 Würfeltool mit Charakterdatenbank sowie JSON- und PDF-Import.",
+  "description": "Shadowrun 6 Würfeltool mit reparierter Charakterauswahl, dynamischen Proben-Dropdowns, Charakterdatenbank und Dateiimport.",
   "icon": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/icon.png",
   "homepage_url": "https://github.com/RomeoSierraa4/owlbear-dices-shadowrun6",
   "popover": {
