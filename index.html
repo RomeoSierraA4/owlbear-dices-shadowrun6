@@ -14,7 +14,7 @@ input,select{width:100%;min-width:0;background:#0b1118;color:white;border:1px so
 .bigroll{width:100%;font-size:18px;padding:13px;margin-top:9px}.hidden{display:none!important}.subtabs{display:flex;gap:4px;overflow-x:auto;margin-bottom:8px}.subtab{padding:6px 9px;font-size:10px}.condition-panel{background:linear-gradient(145deg,#1b2937,#101821);border:1px solid #46586d;border-radius:12px;padding:12px;margin:9px 0;box-shadow:inset 0 1px 0 #ffffff0a}.condition-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.condition-heading h2{margin:0;color:#e8eef5}.monitor-block{padding:9px 0;border-top:1px solid #354558}.monitor-block:first-of-type{border-top:0}.monitor-label{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11px;color:#d9e2ec;margin:0 0 7px}.monitor-label .monitor-count{font-weight:800;color:#f2f5f8;white-space:nowrap}.monitor-mod{font-weight:900;color:var(--gold);white-space:nowrap}.monitor{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.boxcheck{display:flex;align-items:center;justify-content:center;min-width:0;height:24px;border:1px solid #62758a;border-radius:5px;background:linear-gradient(#1a2633,#0c131b);cursor:pointer;margin:0;transition:border-color .15s,background .15s,transform .15s}.boxcheck.extra-box{border-style:dashed;border-color:#c49b4b;background:linear-gradient(#30291c,#17150f)}.boxcheck:has(input:checked){background:linear-gradient(#e34a50,#8f202a);border-color:#ff858a;box-shadow:0 0 8px #e43e4540}.boxcheck.extra-box:has(input:checked){background:linear-gradient(#c18b2d,#78521a);border-color:#ffd166}.boxcheck input{width:13px;height:13px;padding:0;margin:0;accent-color:#fff}.condition-legend{font-size:9px;color:var(--muted);margin-top:5px}.condition-summary{font-size:11px;color:var(--gold);font-weight:800;margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}.combatant{grid-template-columns:minmax(0,1fr) 90px}.combatant input{text-align:right}.actions{display:flex;gap:6px;flex-wrap:wrap}.buildstamp{position:fixed;right:9px;bottom:8px;z-index:30;padding:5px 9px;border:1px solid #536478;border-radius:999px;background:#0b1118ed;color:#d7e0eb;font-size:10px;font-weight:800;box-shadow:0 2px 10px #0008;pointer-events:none}.buildstamp strong{color:#ffd166}.actions button{font-size:11px}
 @media(max-width:440px){.grid3{grid-template-columns:1fr 1fr}.monitor{gap:3px}.boxcheck{height:22px}.boxcheck input{width:12px;height:12px}}
 #topNavigation{align-items:center;margin:8px 0;gap:12px}#showdatabase{margin-left:auto;white-space:nowrap}#mainTabs{margin:0;flex:1}\n</style></head><body><div class="wrap">
-<header><img class="mark" src="./icon.png" alt="Drache"><div class="brand"><h1>SHADOWRUN 6 · CHARAKTERWÜRFEL</h1><div class="sub">Version 1.9.3 · SC aus Würfeltool entfernen</div></div></header>
+<header><img class="mark" src="./icon.png" alt="Drache"><div class="brand"><h1>SHADOWRUN 6 · CHARAKTERWÜRFEL</h1><div class="sub">Version 1.9.4 · Charakterdatenbank bearbeiten und exportieren</div></div></header>
 <section class="panel hidden" id="importPanel">
  <div class="row between"><div><h2>Charakterbogen importieren</h2><div class="note">Digital erstellte oder ausgefüllte PDF-Datei</div></div><button class="primary" type="button" id="importPdfBtn">PDF auswählen</button></div>
  <input id="importPdfFile" type="file" accept="application/pdf,.pdf" class="hidden">
@@ -32,7 +32,7 @@ input,select{width:100%;min-width:0;background:#0b1118;color:white;border:1px so
  <div class="row between" style="margin:8px 0"><div class="tabs subtabs" id="characterTabs"></div><button type="button" class="primary" id="addchar">＋ SC hinzufügen</button></div>
  <div id="characterBody"></div>
 </section>
-<section id="databaseView" class="view hidden"><div class="panel"><h2>Charakterdatenbank</h2><div class="note">Gespeicherte Charaktere verwalten und in ein Würfelfenster laden.</div><div id="databaseList"></div></div></section>
+<section id="databaseView" class="view hidden"><div class="panel"><h2>Charakterdatenbank</h2><div class="note">Gespeicherte Charaktere verwalten und in ein Würfelfenster laden.</div><div id="databaseList"></div><div id="databaseEditor" class="section hidden"></div></div></section>
 <section id="initiativeView" class="view hidden">
  <div class="panel"><div class="row between"><h2>Initiativeverwaltung</h2><span class="muted" id="roundlabel">Kampfrunde 1</span></div>
  <button class="primary bigroll" id="rollinitiative">Initiative für alle SCs würfeln</button>
@@ -42,7 +42,7 @@ input,select{width:100%;min-width:0;background:#0b1118;color:white;border:1px so
  <div class="panel hidden" id="npcform"><h2>NSC hinzufügen</h2><div class="grid2"><div class="field"><label>Name</label><input id="npcname" placeholder="NSC-Name"></div><div class="field"><label>Grundreaktion</label><input id="npcbase" type="number" value="8"></div><div class="field"><label>Initiativwürfel</label><input id="npcdice" type="number" value="1"></div></div><button class="primary" id="savenpc" style="margin-top:8px;width:100%">NSC übernehmen</button></div>
 </section>
 </div>
-<div class="buildstamp">Version <strong>1.9.2</strong> · Datenbank-Navigation verbessert</div>
+<div class="buildstamp">Version <strong>1.9.4</strong> · Charakterdatenbank bearbeiten/exportieren</div>
 <script>
 const $=id=>document.getElementById(id);
 const ATTRS=["Konstitution","Geschicklichkeit","Reaktion","Stärke","Willenskraft","Logik","Intuition","Charisma","Edge"];
@@ -102,7 +102,44 @@ document.addEventListener("click",ev=>{
  else if(button.id==="showdice"){showMain("characters");}
  else if(button.id==="showinitiative"){showMain("initiative");} else if(button.id==="showdatabase"){showMain("database");}
 });
-function renderDatabase(){const host=$("databaseList");if(!host)return;host.replaceChildren();if(!databaseCharacters.length){host.textContent="Noch keine Charaktere gespeichert.";return;}databaseCharacters.forEach((c,i)=>{const row=document.createElement("div");row.className="poolrow";const info=document.createElement("div");const title=document.createElement("strong");title.textContent=c.name||"SC "+(i+1);const sub=document.createElement("div");sub.className="desc";sub.textContent="Reaktion "+attr(c,"Reaktion")+" · Intuition "+attr(c,"Intuition")+" · Fertigkeiten "+(c.skills||[]).length;info.append(title,sub);const actions=document.createElement("div");actions.className="actions";const load=document.createElement("button");load.textContent="Werte ins Würfeltool übernehmen";load.onclick=()=>{let index=characters.findIndex(x=>x.id===c.id);if(index<0){characters.push(JSON.parse(JSON.stringify(c)));index=characters.length-1;}activeChar=index;activeSub="allgemein";showMain("characters");renderCharacters();};actions.append(load);row.append(info,actions);host.append(row);});}
+let databaseEditId=null;
+function downloadCharacterJSON(c){
+ const safe=(c.name||"Shadowrun-SC").trim().replace(/[^a-z0-9_-]+/gi,"_").replace(/^_+|_+$/g,"")||"Shadowrun-SC";
+ const blob=new Blob([JSON.stringify(c,null,2)],{type:"application/json;charset=utf-8"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=safe+".json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function renderDatabase(){
+ const host=$("databaseList"),editor=$("databaseEditor");if(!host)return;host.replaceChildren();editor.classList.add("hidden");editor.replaceChildren();
+ if(!databaseCharacters.length){host.textContent="Noch keine Charaktere gespeichert.";return;}
+ databaseCharacters.forEach((c,i)=>{
+  const row=document.createElement("div");row.className="poolrow";
+  const info=document.createElement("div");const title=document.createElement("button");title.type="button";title.className="tab";title.style.textAlign="left";title.textContent=c.name||"SC "+(i+1);title.title="Charakterdaten bearbeiten";title.onclick=()=>renderDatabaseEditor(c.id);
+  const sub=document.createElement("div");sub.className="desc";sub.textContent="Reaktion "+attr(c,"Reaktion")+" · Intuition "+attr(c,"Intuition")+" · Fertigkeiten "+(c.skills||[]).length;info.append(title,sub);
+  const actions=document.createElement("div");actions.className="actions";
+  const load=document.createElement("button");load.textContent="Ins Würfeltool übernehmen";load.onclick=()=>{let index=characters.findIndex(x=>x.id===c.id);if(index<0){characters.push(JSON.parse(JSON.stringify(c)));index=characters.length-1;}else characters[index]=JSON.parse(JSON.stringify(c));activeChar=index;activeSub="allgemein";persistCharacters();showMain("characters");renderCharacters();};
+  const json=document.createElement("button");json.textContent="JSON ↓";json.title="Charakter als JSON herunterladen";json.onclick=()=>downloadCharacterJSON(c);
+  actions.append(load,json);row.append(info,actions);host.append(row);
+ });
+ if(databaseEditId)renderDatabaseEditor(databaseEditId);
+}
+function renderDatabaseEditor(id){
+ const ch=databaseCharacters.find(x=>x.id===id);if(!ch)return;databaseEditId=id;
+ const host=$("databaseEditor");host.replaceChildren();host.classList.remove("hidden");
+ const heading=document.createElement("div");heading.className="row between";const h=document.createElement("h2");h.textContent="Charakter bearbeiten";const close=document.createElement("button");close.textContent="Schließen";close.onclick=()=>{databaseEditId=null;host.classList.add("hidden");host.replaceChildren();};heading.append(h,close);host.append(heading);
+ function field(label,key,value,min=0){const wrap=document.createElement("div");wrap.className="field";const l=document.createElement("label");l.textContent=label;const input=document.createElement("input");input.type="number";input.min=min;input.value=Number(value||0);input.onchange=()=>{ch[key]=Math.max(min,Number(input.value)||0);saveDatabaseEdit();};wrap.append(l,input);return wrap;}
+ const nameWrap=document.createElement("div");nameWrap.className="field";const nl=document.createElement("label");nl.textContent="Charaktername";const ni=document.createElement("input");ni.value=ch.name||"";ni.onchange=()=>{ch.name=ni.value.trim();saveDatabaseEdit();renderDatabase();renderDatabaseEditor(id);};nameWrap.append(nl,ni);host.append(nameWrap);
+ const attrs=document.createElement("div");attrs.className="grid3 section";ATTRS.forEach(a=>{const w=document.createElement("div");w.className="field";const l=document.createElement("label");l.textContent=a;const inp=document.createElement("input");inp.type="number";inp.min=0;inp.value=attr(ch,a);inp.onchange=()=>{ch.attrs=ch.attrs||{};ch.attrs[a]=Math.max(0,Number(inp.value)||0);saveDatabaseEdit();};w.append(l,inp);attrs.append(w)});host.append(attrs);
+ const extras=document.createElement("div");extras.className="grid2 section";[["Panzerung","armor"],["Toxinschutz","toxinProtection"],["Initiativwürfel physisch","physicaldice"],["Initiativwürfel Rigging","riggingdice"],["Initiativwürfel Matrix","matrixdice"],["Initiativwürfel Astral","astraldice"],["Magie","magic"],["Resonanz","resonance"],["Überzähliger Schaden","extraPhysical"]].forEach(([label,key])=>extras.append(field(label,key,ch[key])));host.append(extras);
+ const skills=document.createElement("div");skills.className="section";const sh=document.createElement("div");sh.className="row between";const st=document.createElement("h2");st.textContent="Fertigkeiten";const add=document.createElement("button");add.textContent="＋ Fertigkeit";add.onclick=()=>{ch.skills=ch.skills||[];ch.skills.push({name:"",value:0});saveDatabaseEdit();renderDatabaseEditor(id);};sh.append(st,add);skills.append(sh);
+ (ch.skills||[]).forEach((sk,i)=>{const r=document.createElement("div");r.className="skillrow";const sel=document.createElement("select");const blank=document.createElement("option");blank.value="";blank.textContent="Fertigkeit auswählen";sel.append(blank);SKILLS.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;sel.append(o)});if(sk.name&&!SKILLS.includes(sk.name)){const o=document.createElement("option");o.value=sk.name;o.textContent=sk.name;sel.append(o)}sel.value=sk.name||"";sel.onchange=()=>{sk.name=sel.value;saveDatabaseEdit()};const val=document.createElement("input");val.type="number";val.min=0;val.value=Number(sk.value||0);val.onchange=()=>{sk.value=Math.max(0,Number(val.value)||0);saveDatabaseEdit()};const del=document.createElement("button");del.textContent="×";del.onclick=()=>{ch.skills.splice(i,1);saveDatabaseEdit();renderDatabaseEditor(id)};r.append(sel,val,del);skills.append(r)});host.append(skills);
+ const monitors=document.createElement("div");monitors.className="grid2 section";[["Körperlicher Schaden","physicalDamage"],["Geistiger Schaden","mentalDamage"]].forEach(([label,key])=>{const wrap=document.createElement("div");const l=document.createElement("label");l.textContent=label;wrap.append(l);(ch[key]||[]).forEach((v,i)=>{const cb=document.createElement("input");cb.type="checkbox";cb.checked=!!v;cb.style.width="auto";cb.onchange=()=>{ch[key][i]=cb.checked;saveDatabaseEdit()};wrap.append(cb)});monitors.append(wrap)});host.append(monitors);
+ const actions=document.createElement("div");actions.className="actions section";const save=document.createElement("button");save.className="primary";save.textContent="Änderungen speichern";save.onclick=()=>{saveDatabaseEdit();renderDatabase();renderDatabaseEditor(id)};const json=document.createElement("button");json.textContent="JSON herunterladen";json.onclick=()=>downloadCharacterJSON(ch);actions.append(save,json);host.append(actions);
+}
+function saveDatabaseEdit(){
+ const c=databaseCharacters.find(x=>x.id===databaseEditId);if(!c)return;
+ try{localStorage.setItem(DATABASE_KEY,JSON.stringify(databaseCharacters));const live=characters.findIndex(x=>x.id===c.id);if(live>=0){characters[live]=JSON.parse(JSON.stringify(c));localStorage.setItem(STORAGE_KEY,JSON.stringify(characters));} }
+ catch(e){console.warn("Datenbank konnte nicht gespeichert werden",e)}
+}
 function removeDiceCharacter(index){
  if(index<0||index>=characters.length)return;
  const removed=characters[index];
