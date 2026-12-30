@@ -1,9 +1,9 @@
 {
   "manifest_version": 1,
   "name": "Shadowrun 6 Charakterwürfel",
-  "version": "1.8.0",
+  "version": "1.8.2",
   "author": "Romeo Sierra A4",
-  "description": "Shadowrun 6 Würfeltool mit Charakterverwaltung, Würfelpool-Auswahl und Initiative.",
+  "description": "Shadowrun 6 Würfeltool mit Charakterverwaltung, Probenwahl, transparenten Würfelpools in fünf Kategorien und Initiative.",
   "icon": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/icon.png",
   "homepage_url": "https://github.com/RomeoSierraa4/owlbear-dices-shadowrun6",
   "popover": {
