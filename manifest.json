@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "name": "Shadowrun 6 Charakterwürfel",
-  "version": "1.9.6",
+  "version": "1.9.7",
   "author": "Romeo Sierra A4",
   "description": "Shadowrun 6 Würfeltool – kategorieabhängige Probenwahl, Poolzusammensetzung und Plus/Minus-Steuerung.",
   "icon": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/icon.png",
