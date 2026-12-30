@@ -42,7 +42,7 @@ input,select{width:100%;min-width:0;background:#0b1118;color:white;border:1px so
  <div class="panel hidden" id="npcform"><h2>NSC hinzufügen</h2><div class="grid2"><div class="field"><label>Name</label><input id="npcname" placeholder="NSC-Name"></div><div class="field"><label>Grundreaktion</label><input id="npcbase" type="number" value="8"></div><div class="field"><label>Initiativwürfel</label><input id="npcdice" type="number" value="1"></div></div><button class="primary" id="savenpc" style="margin-top:8px;width:100%">NSC übernehmen</button></div>
 </section>
 </div>
-<div class="buildstamp">Version <strong>1.9.5</strong> · Probenwahl und Würfelfunktion</div>
+<div class="buildstamp">Version <strong>1.9.6</strong> · Kategorieabhängige Probenwahl</div>
 <script>
 const $=id=>document.getElementById(id);
 const ATTRS=["Konstitution","Geschicklichkeit","Reaktion","Stärke","Willenskraft","Logik","Intuition","Charisma","Edge"];
@@ -51,7 +51,7 @@ const CATALOG={
  allgemein:[["Wahrnehmung","Wahrnehmung","Intuition"],["Heimlichkeit","Heimlichkeit","Geschicklichkeit"],["Athletik","Athletik","Geschicklichkeit"],["Einschüchtern","Einfluss","Charisma"],["Überreden","Einfluss","Charisma"],["Elektronik","Elektronik","Logik"],["Mechanik","Mechanik","Logik"],["Wissen / Nachforschung","", "Logik"]],
  kampf:[["Fernkampfangriff","Feuerwaffen","Geschicklichkeit"],["Nahkampfangriff","Nahkampf","Geschicklichkeit"],["Waffenloser Angriff","Nahkampf","Geschicklichkeit"],["Verteidigung","", "Reaktion"],["Schadenswiderstand","Konstitution + Panzerung","", "damage"],["Direkten Kampfzauber abwehren","Willenskraft + Intuition","", "directMagic"],["Toxinwiderstand","Konstitution + Willenskraft + Toxinschutz","", "toxin"]],
  rigging:[["Fahrzeug steuern","Steuern","Reaktion"],["Fahrzeugwaffe","Mechanik","Logik"],["Drohnenwahrnehmung","Elektronik","Intuition"],["Drohnenbefehl","Steuern","Reaktion"]],
- decking:[["Matrixwahrnehmung","Elektronik","Intuition"],["Brute Force","Cracken","Logik"],["Schleichen in der Matrix","Cracken","Intuition"],["Elektronische Kriegsführung","Elektronik","Logik"]],
+ matrix:[["Matrixwahrnehmung","Elektronik","Intuition"],["Brute Force","Cracken","Logik"],["Schleichen in der Matrix","Cracken","Intuition"],["Elektronische Kriegsführung","Elektronik","Logik"]],
  magie:[["Spruchzauberei","Hexerei","Magie"],["Beschwören","Beschwören","Magie"],["Bannen","Beschwören","Magie"],["Astralkampf","Astral","Intuition"]]
 };
 const STORAGE_KEY="sr6-owlbear-characters-v190";
@@ -204,35 +204,39 @@ function poolFormula(ch,p){
  if(p[3]==="toxin")return {base:attr(ch,"Konstitution")+attr(ch,"Willenskraft")+Number(ch.toxinProtection||0),formula:`Konstitution ${attr(ch,"Konstitution")} + Willenskraft ${attr(ch,"Willenskraft")} + Toxinschutz ${Number(ch.toxinProtection||0)}`,mods:0};
  const a=p[2]==="Magie"?Number(ch.magic||0):attr(ch,p[2]);const sk=p[1]?skill(ch,p[1]):0;return {base:Math.max(0,a+sk),formula:`${p[1]||"Attribut"}${p[1]?` ${sk}`:""} + ${p[2]} ${a}`,mods:0};
 }
-function selectedProbe(){const cat=$("categorypicker")?.value,idx=$("poolpicker")?.value;return idx!==""&&idx!=null?CATALOG[cat]?.[Number(idx)]:null;}
+function selectedProbe(){const cat=$("categorypicker")?.value,idx=$("poolpicker")?.value;const pools=CATALOG[cat]||[];return idx!==""&&idx!=null&&Number.isInteger(Number(idx))?pools[Number(idx)]||null:null;}
 function probeAction(p){if(!p)return "Probe";if(p[0]==="Schadenswiderstand")return "Schadenswiderstand";if(p[0]==="Direkten Kampfzauber abwehren")return "Direkten Kampfzauber abwehren";if(p[0]==="Toxinwiderstand")return "Toxinwiderstand";if(p[0]==="Verteidigung")return "Verteidigung";if(p[0].includes("Angriff"))return "Angriff";return "Probe";}
 function refreshRollPreview(){const ch=active(),picker=$("poolpicker");if(!ch||!picker)return;const p=selectedProbe();const action=probeAction(p);$("rollaction").value=action;const formula=p?poolFormula(ch,p):{base:0,formula:"Noch keine Probe ausgewählt",mods:0};const exempt=["Schadenswiderstand","Toxinwiderstand","Genesungsprobe"].includes(action);const wound=exempt?0:injuryPenalty(ch);const mod=Number($("rollmod").value||0);const total=Math.max(0,formula.base+wound);if(picker.dataset.autopool!=="manual")$("rollpool").value=total;$("poolformula").textContent=p?`Grundpool: ${formula.formula} = ${formula.base} Würfel${wound?` · Verletzungsmodifikator ${wound}`:""}${mod?` · zusätzlicher Modifikator ${mod>0?"+":""}${mod}`:""} → ${Math.max(0,Number($("rollpool").value||0)+mod)} Würfel`:`${formula.formula}. Wähle eine Probe aus der Liste.`;const cmp=action==="Vergleichende Probe"||action==="Angriff"||action==="Direkten Kampfzauber abwehren";$("opponentBox").classList.toggle("hidden",!cmp);if(cmp){$("opponentFormula").textContent=action==="Angriff"?"SR6: Angreifer = passende Waffenfertigkeit + Geschicklichkeit; Verteidiger = Reaktion + Intuition. Beide Pools werden durch relevante Verletzungs- und Situationsmodifikatoren verändert. Trage den gegnerischen Endpool rechts ein.":action==="Direkten Kampfzauber abwehren"?"SR6: Zaubernder würfelt Hexerei + Magie; Ziel würfelt Willenskraft + Intuition. Das ist eine vergleichende Probe. Direkter Zauberschaden wird nicht zusätzlich mit einer Schadenswiderstandsprobe reduziert.":"Vergleichende Probe: Beide Seiten würfeln ihren jeweils passenden Fertigkeits-/Attributpool. Es gewinnt die Seite mit mehr Erfolgen; keinen Schwellenwert verwenden.";}}
 function renderPoolList(){
  const list=$("pool-list");if(!list||!active())return;list.replaceChildren();
  const category=$("categorypicker"),picker=$("poolpicker");
- const labels={allgemein:"Allgemein",kampf:"Kampf",rigging:"Rigger",matrix:"Matrix",magie:"Magie"};
- // Legacy-Kategorie "decking" wird im neuen Interface als "matrix" geführt.
- const cat=category.value;const pools=CATALOG[cat]||CATALOG[cat==="matrix"?"decking":cat]||[];
- const previous=picker.value;picker.replaceChildren();const first=document.createElement("option");first.value="";first.textContent="— Probe auswählen —";picker.append(first);
+ const cat=category.value;
+ // Dropdown 2 enthält ausschließlich Proben der aktuell gewählten Kategorie.
+ const pools=Array.isArray(CATALOG[cat])?CATALOG[cat]:[];
+ const previous=picker.value;
+ picker.replaceChildren();
+ const first=document.createElement("option");first.value="";first.textContent="— Probe auswählen —";picker.append(first);
  pools.forEach((pool,index)=>{const option=document.createElement("option");option.value=String(index);option.textContent=pool[0];picker.append(option)});
- picker.value=Number(previous)<pools.length?previous:"";
- category.onchange=()=>{picker.value="";picker.dataset.autopool="";renderPoolList();refreshRollPreview()};
- picker.onchange=()=>{picker.dataset.autopool="";refreshRollPreview()};
+ // Auswahl nur beibehalten, wenn sie in dieser Kategorie existiert.
+ picker.value=previous!==""&&Number(previous)<pools.length?previous:"";
+ if(!category.dataset.bound){category.addEventListener("change",()=>{picker.value="";picker.dataset.autopool="";renderPoolList();refreshRollPreview()});category.dataset.bound="1";}
+ if(!picker.dataset.bound){picker.addEventListener("change",()=>{picker.dataset.autopool="";refreshRollPreview()});picker.dataset.bound="1";}
  $("rollmod").oninput=()=>{picker.dataset.autopool="";refreshRollPreview()};
  $("poolplus").onclick=()=>{$("rollpool").value=Number($("rollpool").value||0)+1;picker.dataset.autopool="manual";refreshRollPreview()};
  $("poolminus").onclick=()=>{$("rollpool").value=Math.max(0,Number($("rollpool").value||0)-1);picker.dataset.autopool="manual";refreshRollPreview()};
  $("rollpool").oninput=()=>{picker.dataset.autopool="manual";refreshRollPreview()};
  $("opponentPool").oninput=()=>{$("opponentFormula").dataset.manual="true"};
  $("rollbutton").onclick=()=>{
-  const ch=active(),p=selectedProbe();if(!ch||!p){$("lastlabel").textContent="Keine Probe ausgewählt";$("lastresult").textContent="Bitte Kategorie und Probe auswählen.";return;}
+  const ch=active(),p=selectedProbe();if(!ch||!p){$("lastlabel").textContent="Keine Probe ausgewählt";$("lastresult").textContent="Bitte zuerst eine Kategorie und danach eine Probe aus dieser Kategorie auswählen.";return;}
   const action=probeAction(p),exempt=["Schadenswiderstand","Toxinwiderstand","Genesungsprobe"].includes(action),wound=exempt?0:injuryPenalty(ch);
   const base=Math.max(0,Number($("rollpool").value||0));const mod=Number($("rollmod").value||0);const total=Math.max(0,base+mod);
   const desc=$("poolformula").textContent;const cmp=action==="Vergleichende Probe"||action==="Angriff"||action==="Direkten Kampfzauber abwehren";
   try{if(cmp){const fc=Number($("fatedie").value||0),fm=$("fatemode").value;const a=rollResult(total,$("rolledge").checked,fc,fm),op=rollResult(Math.max(0,Number($("opponentPool").value||0)),$("rolledge").checked,0,"add");showComparison(a,op,ch.name||"SC",$("opponentName").value||"Gegner",action,desc);}else{doRoll(total,ch.name||"SC",action,0,$("rolledge").checked,$("rollglitch").checked,wound,desc,Number($("fatedie").value||0),$("fatemode").value);}}
   catch(err){console.error("Würfeln fehlgeschlagen",err);$("lastlabel").textContent="Würfelfehler";$("lastresult").textContent=String(err.message||err);}
  };
- refreshRollPreview();
+ // Übersicht bleibt synchron mit den Werten des aktiven SC.
  const sourcePools=CATALOG[activeSub]||[];sourcePools.forEach(p=>{const n=calc(active(),p),row=document.createElement("div");row.className="poolrow";const left=document.createElement("div");left.innerHTML="<strong></strong><div class='desc'></div>";left.querySelector("strong").textContent=p[0];left.querySelector(".desc").textContent=poolFormula(active(),p).formula;const count=document.createElement("span");count.className="count";const penalty=["Schadenswiderstand","Toxinwiderstand"].includes(p[0])?0:injuryPenalty(active());count.textContent=Math.max(0,n+penalty)+" W";count.title=poolFormula(active(),p).formula+" = "+n;row.append(left,count);list.append(row)});
+ refreshRollPreview();
 }
 
 function rollResult(n,edge,fateCount=0,fateMode="add"){n=Math.max(0,Math.min(100,n));const fateN=Math.max(0,Math.min(3,fateCount));const normalN=Math.max(0,n-(fateMode==="replace"?Math.min(fateN,n):0));let dice=Array.from({length:normalN},()=>Math.floor(Math.random()*6)+1);let fate=[];for(let i=0;i<fateN;i++){let x=Math.floor(Math.random()*6)+1;fate.push(x);if(x===6&&edge){while(x===6){x=Math.floor(Math.random()*6)+1;dice.push(x);}}}const fateOne=fate.includes(1),ones=dice.filter(x=>x===1).length+fate.filter(x=>x===1).length;let hits=dice.reduce((a,x)=>a+(x>=5?1:0),0)+fate.reduce((a,x)=>a+(x===5?3:0),0);if(fateOne)hits-=dice.filter(x=>x===5).length;return {dice,fate,ones,hits,glitch:dice.length+fate.length>0&&ones>(dice.length+fate.length)/2,critical:ones>(dice.length+fate.length)/2&&hits===0};}
