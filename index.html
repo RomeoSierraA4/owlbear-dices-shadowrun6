@@ -27,9 +27,9 @@ input,select{width:100%;min-width:0;background:#0b1118;color:white;border:1px so
  <div class="row" style="margin-top:10px"><button type="button" id="cancelImport">Abbrechen</button><button type="button" class="primary" id="applyImport">Werte übernehmen</button></div>
 </section>
 <section class="panel sticky"><div class="row between"><strong id="lastlabel">Noch kein Wurf</strong><span class="muted" id="clock">—</span></div><div class="row between" style="margin-top:5px"><div class="result" id="lastresult">Wähle eine Probe</div><div class="muted" id="lastdetail"></div></div><div class="dice" id="dice"></div></section>
-<div class="row between" id="topNavigation"><nav class="tabs" id="mainTabs"><button type="button" class="tab active" id="addchar">＋ SC hinzufügen</button><button type="button" class="tab" id="showinitiative" data-main="initiative">Initiative</button></nav><button type="button" class="tab" id="showdatabase" data-main="database">Charakterdatenbank</button></div>
+<div class="row between" id="topNavigation"><nav class="tabs" id="mainTabs"><button type="button" class="tab active" id="showdice" data-main="characters">Würfeltool</button><button type="button" class="tab" id="showinitiative" data-main="initiative">Initiative</button></nav><button type="button" class="tab" id="showdatabase" data-main="database">Charakterdatenbank</button></div>
 <section id="characterView" class="view">
- <div class="tabs subtabs" id="characterTabs"></div>
+ <div class="row between" style="margin:8px 0"><div class="tabs subtabs" id="characterTabs"></div><button type="button" class="primary" id="addchar">＋ SC hinzufügen</button></div>
  <div id="characterBody"></div>
 </section>
 <section id="databaseView" class="view hidden"><div class="panel"><h2>Charakterdatenbank</h2><div class="note">Gespeicherte Charaktere verwalten und in ein Würfelfenster laden.</div><div id="databaseList"></div></div></section>
@@ -42,7 +42,7 @@ input,select{width:100%;min-width:0;background:#0b1118;color:white;border:1px so
  <div class="panel hidden" id="npcform"><h2>NSC hinzufügen</h2><div class="grid2"><div class="field"><label>Name</label><input id="npcname" placeholder="NSC-Name"></div><div class="field"><label>Grundreaktion</label><input id="npcbase" type="number" value="8"></div><div class="field"><label>Initiativwürfel</label><input id="npcdice" type="number" value="1"></div></div><button class="primary" id="savenpc" style="margin-top:8px;width:100%">NSC übernehmen</button></div>
 </section>
 </div>
-<div class="buildstamp">Version <strong>1.9.0</strong> · Vibecoded by Romeo Sierra A4</div>
+<div class="buildstamp">Version <strong>1.9.2</strong> · Datenbank-Navigation verbessert</div>
 <script>
 const $=id=>document.getElementById(id);
 const ATTRS=["Konstitution","Geschicklichkeit","Reaktion","Stärke","Willenskraft","Logik","Intuition","Charisma","Edge"];
@@ -82,16 +82,19 @@ function addCharacter(){
  renderCharacters();
 }
 $("addchar").type="button";
+$("showdice").type="button";
 $("showinitiative").type="button";
 $("addchar").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();addCharacter();});
+$("showdice").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("characters");});
 $("showinitiative").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("initiative");});$("showdatabase").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("database");});
 document.addEventListener("click",ev=>{
  const button=ev.target.closest("button");
  if(!button)return;
  if(button.id==="addchar" && !ev.defaultPrevented){addCharacter();}
+ else if(button.id==="showdice"){showMain("characters");}
  else if(button.id==="showinitiative"){showMain("initiative");} else if(button.id==="showdatabase"){showMain("database");}
 });
-function renderDatabase(){const host=$("databaseList");if(!host)return;host.replaceChildren();if(!characters.length){host.textContent="Noch keine Charaktere gespeichert.";return;}characters.forEach((c,i)=>{const row=document.createElement("div");row.className="poolrow";const info=document.createElement("div");const title=document.createElement("strong");title.textContent=c.name||"SC "+(i+1);const sub=document.createElement("div");sub.className="desc";sub.textContent="Reaktion "+attr(c,"Reaktion")+" · Intuition "+attr(c,"Intuition")+" · Fertigkeiten "+(c.skills||[]).length;info.append(title,sub);const actions=document.createElement("div");actions.className="actions";const load=document.createElement("button");load.textContent="In Würfelfenster laden";load.onclick=()=>{activeChar=i;showMain("characters");renderCharacters();};actions.append(load);row.append(info,actions);host.append(row);});}
+function renderDatabase(){const host=$("databaseList");if(!host)return;host.replaceChildren();if(!characters.length){host.textContent="Noch keine Charaktere gespeichert.";return;}characters.forEach((c,i)=>{const row=document.createElement("div");row.className="poolrow";const info=document.createElement("div");const title=document.createElement("strong");title.textContent=c.name||"SC "+(i+1);const sub=document.createElement("div");sub.className="desc";sub.textContent="Reaktion "+attr(c,"Reaktion")+" · Intuition "+attr(c,"Intuition")+" · Fertigkeiten "+(c.skills||[]).length;info.append(title,sub);const actions=document.createElement("div");actions.className="actions";const load=document.createElement("button");load.textContent="Werte ins Würfeltool übernehmen";load.onclick=()=>{activeChar=i;activeSub="allgemein";showMain("characters");renderCharacters();};actions.append(load);row.append(info,actions);host.append(row);});}
 function renderCharacters(){
  persistCharacters();
  const tabs=$("characterTabs");tabs.replaceChildren();

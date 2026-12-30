@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
   "name": "Shadowrun 6 Charakterwürfel",
-  "version": "1.9.1",
+  "version": "1.9.2",
   "author": "Romeo Sierra A4",
   "description": "Shadowrun 6 Würfeltool – Navigation mit Charakterdatenbank oben rechts und PDF-Import je Charakter.",
   "icon": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/icon.png",
