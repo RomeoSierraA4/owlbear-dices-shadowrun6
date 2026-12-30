@@ -25,8 +25,10 @@ body.light{color-scheme:light;background:linear-gradient(150deg,#edf2f7,#dce5ef 
 input[type=number]{appearance:textfield;-moz-appearance:textfield;}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0;}
 @media(max-width:440px){.roll-selects{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);}}
+
+.character-mode-tabs{display:flex;gap:6px;margin:8px 0}.character-mode-tabs .tab{flex:1}.character-pane{min-width:0}.sync-status{font-size:10px;color:var(--muted)}
 </style></head><body><div class="wrap">
-<header><img class="mark" src="./icon.png" alt="Drache"><div class="brand"><h1>SHADOWRUN 6 · CHARAKTERWÜRFEL</h1><div class="sub">Version 2.0.2 · Charakterauswahl und Ergebnisanzeige korrigiert</div></div><label class="theme-switch" title="Hell-/Dunkelmodus umschalten" aria-label="Hell-/Dunkelmodus umschalten"><input type="checkbox" id="themeToggle" aria-label="Hellmodus aktivieren"><span class="theme-icon sun" aria-hidden="true">☀</span><span class="theme-icon moon" aria-hidden="true">☾</span><span class="toggle-knob" aria-hidden="true"></span></label></header>
+<header><img class="mark" src="./icon.png" alt="Drache"><div class="brand"><h1>SHADOWRUN 6 · CHARAKTERWÜRFEL</h1><div class="sub">Version 2.1.0 · Gemeinsame Charakterdatenbank und Charakter-Tabs</div></div><label class="theme-switch" title="Hell-/Dunkelmodus umschalten" aria-label="Hell-/Dunkelmodus umschalten"><input type="checkbox" id="themeToggle" aria-label="Hellmodus aktivieren"><span class="theme-icon sun" aria-hidden="true">☀</span><span class="theme-icon moon" aria-hidden="true">☾</span><span class="toggle-knob" aria-hidden="true"></span></label></header>
 <section class="panel hidden" id="importPanel">
  <div class="row between"><div><h2>Charakterbogen importieren</h2><div class="note">Digital erstellte oder ausgefüllte PDF-Datei</div></div><button class="primary" type="button" id="importPdfBtn">PDF auswählen</button></div>
  <input id="importPdfFile" type="file" accept="application/pdf,.pdf" class="hidden">
@@ -38,12 +40,12 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  <div class="note" style="margin-top:8px">Nur erkannte Werte werden vorgeschlagen. Bitte kontrolliere die Zuordnung vor dem Übernehmen.</div>
  <div class="row" style="margin-top:10px"><button type="button" id="cancelImport">Abbrechen</button><button type="button" class="primary" id="applyImport">Werte übernehmen</button></div>
 </section>
-<div class="row between" id="topNavigation"><nav class="tabs" id="mainTabs"><button type="button" class="tab active" id="showdice" data-main="characters">Würfeltool</button><button type="button" class="tab" id="showinitiative" data-main="initiative">Initiative</button></nav><button type="button" class="tab" id="showdatabase" data-main="database">Charakterdatenbank</button></div>
+<div class="row between" id="topNavigation"><nav class="tabs" id="mainTabs"><button type="button" class="tab active" id="showdice" data-main="characters">Würfeltool</button><button type="button" class="tab" id="showinitiative" data-main="initiative">Initiative</button></nav><span id="syncStatus" class="muted" title="Synchronisierung über den aktuellen Owlbear-Raum">Nur lokal</span><button type="button" class="tab" id="showdatabase" data-main="database">Charakterdatenbank</button></div>
 <section id="characterView" class="view">
  <div class="row between" style="margin:8px 0"><div class="tabs subtabs" id="characterTabs"></div></div>
  <div id="characterBody"></div>
 </section>
-<section id="databaseView" class="view hidden"><div class="panel"><div class="row between"><h2>Charakterdatenbank</h2><button type="button" class="primary" id="createDatabaseCharacter">+ Neuer Charakter</button></div><div class="note">Gespeicherte Charaktere verwalten und in ein Würfelfenster laden.</div><div id="databaseList"></div><div id="databaseEditor" class="section hidden"></div></div></section>
+<section id="databaseView" class="view hidden"><div class="panel"><div class="row between"><h2>Charakterdatenbank</h2><button type="button" class="primary" id="createDatabaseCharacter">+ Neuer Charakter</button></div><div class="note">Gespeicherte Charaktere verwalten und in ein Würfelfenster laden. In Owlbear Rodeo werden diese Daten mit allen Spielern im selben Raum geteilt. Außerhalb von Owlbear bleibt die lokale Speicherung aktiv.</div><div id="databaseList"></div><div id="databaseEditor" class="section hidden"></div></div></section>
 <section id="initiativeView" class="view hidden">
  <div class="panel"><div class="row between"><h2>Initiativeverwaltung</h2><span class="muted" id="roundlabel">Kampfrunde 1</span></div>
  <button class="primary bigroll" id="rollinitiative">Initiative für alle SCs würfeln</button>
@@ -53,9 +55,10 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  <div class="panel hidden" id="npcform"><h2>NSC hinzufügen</h2><div class="grid2"><div class="field"><label>Name</label><input id="npcname" placeholder="NSC-Name"></div><div class="field"><label>Grundreaktion</label><input id="npcbase" type="number" value="8"></div><div class="field"><label>Initiativwürfel</label><input id="npcdice" type="number" value="1"></div></div><button class="primary" id="savenpc" style="margin-top:8px;width:100%">NSC übernehmen</button></div>
 </section>
 </div>
-<div class="buildstamp">Version <strong>2.0.2</strong> · Finale Fehlerkorrektur</div>
+<div class="buildstamp">Version <strong>2.1.0</strong> · Gemeinsame Charakterdatenbank</div>
 <script>
 const $=id=>document.getElementById(id);
+window.characters=[];window.databaseCharacters=[];
 const ATTRS=["Konstitution","Geschicklichkeit","Reaktion","Stärke","Willenskraft","Logik","Intuition","Charisma","Edge"];
 const SKILLS=["Astral","Athletik","Beschwören","Biotech","Cracken","Einfluss","Elektronik","Exotische Waffen","Feuerwaffen","Heimlichkeit","Hexerei","Mechanik","Nahkampf","Natur","Steuern","Tasken","Überreden","Verzaubern","Wahrnehmung"];
 const CATALOG={
@@ -79,17 +82,17 @@ const CATALOG={
 const STORAGE_KEY="sr6-owlbear-characters-v2-preview";
 const DATABASE_KEY="sr6-owlbear-character-database-v1";
 let saveState="saved";
-let databaseCharacters=[];
+let databaseCharacters=[];Object.defineProperty(window,"databaseCharacters",{get:()=>databaseCharacters,set:v=>{databaseCharacters=v;}});
 function persistCharacters(){try{
  // Aktive Würfeltool-SCs werden als aktuelle Datensätze in der separaten Datenbank gespiegelt.
  characters.forEach(c=>{const i=databaseCharacters.findIndex(x=>x.id===c.id);if(i<0)databaseCharacters.push(JSON.parse(JSON.stringify(c)));else databaseCharacters[i]=JSON.parse(JSON.stringify(c));});
  localStorage.setItem(STORAGE_KEY,JSON.stringify(characters));
  localStorage.setItem(DATABASE_KEY,JSON.stringify(databaseCharacters));
- saveState="saved";renderSaveIndicators();
+ saveState="saved";renderSaveIndicators();window.sr6RoomSync?.schedule();
  }catch(e){saveState="error";renderSaveIndicators();}}
-function markCharactersDirty(){saveState="dirty";renderSaveIndicators();clearTimeout(window.__sr6SaveTimer);window.__sr6SaveTimer=setTimeout(persistCharacters,250);}
+function markCharactersDirty(){if(window.__sr6ApplyingRemote)return;saveState="dirty";renderSaveIndicators();clearTimeout(window.__sr6SaveTimer);window.__sr6SaveTimer=setTimeout(persistCharacters,250);}
 function renderSaveIndicators(){document.querySelectorAll("[data-save-indicator]").forEach(el=>{el.textContent=saveState==="saved"?"✓":saveState==="dirty"?"●":"!";el.title=saveState==="saved"?"Charakterdaten gespeichert":saveState==="dirty"?"Änderungen werden gespeichert":"Speichern fehlgeschlagen";el.style.color=saveState==="saved"?"#42df91":saveState==="dirty"?"#ffd166":"#ff858b";});}
-let characters=[],activeChar=0,activeSub="allgemein",combatants=[],round=1;
+let characters=[],activeChar=0,activeSub="allgemein",combatants=[],round=1;Object.defineProperty(window,"characters",{get:()=>characters,set:v=>{characters=v;}});Object.defineProperty(window,"activeChar",{get:()=>activeChar,set:v=>{activeChar=v;}});window.renderCharacters=renderCharacters;window.renderDatabase=renderDatabase;
 function makeCharacter(name=""){return {id:"c"+Date.now()+Math.random(),name,attrs:Object.fromEntries(ATTRS.map(a=>[a,0])),armor:0,toxinProtection:0,overwatch:0,riggerControl:0,consoleRating:0,skills:[],physicaldice:0,riggingdice:0,matrixdice:0,astraldice:0,magic:0,resonance:0,extraPhysical:0,physicalDamage:Array(10).fill(false),mentalDamage:Array(10).fill(false),edgeRoll:false}}
 function active(){return characters[activeChar]}
 function attr(ch,name){return Number(ch.attrs[name]||0)}
@@ -123,6 +126,8 @@ document.addEventListener("click",ev=>{
  else if(button.id==="showinitiative"){showMain("initiative");} else if(button.id==="showdatabase"){showMain("database");}
 });
 let databaseEditId=null;
+// Jede geänderte Eingabe wird lokal gespeichert und anschließend in den Owlbear-Raum übertragen.
+document.addEventListener("change",ev=>{if(ev.target.closest("#characterView,#databaseView")){markCharactersDirty();}});
 function downloadCharacterJSON(c){
  const safe=(c.name||"Shadowrun-SC").trim().replace(/[^a-z0-9_-]+/gi,"_").replace(/^_+|_+$/g,"")||"Shadowrun-SC";
  const blob=new Blob([JSON.stringify(c,null,2)],{type:"application/json;charset=utf-8"});
@@ -138,7 +143,7 @@ function renderDatabase(){
   const actions=document.createElement("div");actions.className="actions";
   const load=document.createElement("button");load.type="button";load.textContent="Im Würfeltool öffnen";load.onclick=()=>{const copy=JSON.parse(JSON.stringify(c));let index=characters.findIndex(x=>x.id===c.id);if(index<0){characters.push(copy);index=characters.length-1;}else characters[index]=copy;activeChar=index;activeSub="allgemein";persistCharacters();showMain("characters");renderCharacters();};
   const json=document.createElement("button");json.textContent="JSON ↓";json.title="Charakter als JSON herunterladen";json.onclick=()=>downloadCharacterJSON(c);
-  actions.append(load,json);row.append(info,actions);host.append(row);
+  const del=document.createElement("button");del.type="button";del.textContent="Löschen";del.title="Charakter endgültig aus der gemeinsamen Datenbank entfernen";del.onclick=()=>{if(!confirm(`„${c.name||"Unbenannter Charakter"}“ wirklich endgültig aus der Charakterdatenbank löschen?`))return;databaseCharacters=databaseCharacters.filter(x=>x.id!==c.id);characters=characters.filter(x=>x.id!==c.id);activeChar=Math.max(0,Math.min(activeChar,characters.length-1));if(databaseEditId===c.id)databaseEditId=null;localStorage.setItem(DATABASE_KEY,JSON.stringify(databaseCharacters));localStorage.setItem(STORAGE_KEY,JSON.stringify(characters));persistCharacters();renderDatabase();renderCharacters();};actions.append(load,json,del);row.append(info,actions);host.append(row);
  });
  if(databaseEditId)renderDatabaseEditor(databaseEditId);
 }
@@ -157,7 +162,7 @@ function renderDatabaseEditor(id){
 }
 function saveDatabaseEdit(){
  const c=databaseCharacters.find(x=>x.id===databaseEditId);if(!c)return;
- try{localStorage.setItem(DATABASE_KEY,JSON.stringify(databaseCharacters));const live=characters.findIndex(x=>x.id===c.id);if(live>=0){characters[live]=JSON.parse(JSON.stringify(c));localStorage.setItem(STORAGE_KEY,JSON.stringify(characters));} }
+ try{localStorage.setItem(DATABASE_KEY,JSON.stringify(databaseCharacters));const live=characters.findIndex(x=>x.id===c.id);if(live>=0){characters[live]=JSON.parse(JSON.stringify(c));localStorage.setItem(STORAGE_KEY,JSON.stringify(characters));} window.sr6RoomSync?.schedule();}
  catch(e){console.warn("Datenbank konnte nicht gespeichert werden",e)}
 }
 function removeDiceCharacter(index){
@@ -194,6 +199,19 @@ function renderCharacterBody(){
  const condition=document.createElement("section");condition.className="condition-panel";const conditionHead=document.createElement("div");conditionHead.className="condition-heading";conditionHead.innerHTML="<h2>Zustandsmonitore</h2><span class=\"muted\">Anklicken zum Markieren</span>";condition.append(conditionHead);addMonitor(condition,"Körperlicher Schaden",ch.physicalDamage,ch.extraPhysical,ch);addMonitor(condition,"Geistiger Schaden",ch.mentalDamage,0,ch);const legend=document.createElement("div");legend.className="condition-legend";legend.textContent="Gold umrandete Kästchen = zusätzliche Kapazität durch überzähligen Schaden.";condition.append(legend);const summary=document.createElement("div");summary.id="conditionSummary";summary.className="condition-summary";condition.append(summary);host.append(condition);updateConditionSummary(ch);
  const tabs=document.createElement("nav");tabs.className="subtabs";Object.entries({allgemein:"Allgemein",kampf:"Kampf",rigging:"Rigger",matrix:"Decker",magie:"Magier"}).forEach(([key,label])=>{const b=document.createElement("button");b.className="tab subtab"+(activeSub===key?" active":"");b.textContent=label;b.onclick=()=>{activeSub=key;renderCharacterBody()};tabs.append(b)});host.append(tabs);
  const pools=document.createElement("div");pools.className="panel";pools.innerHTML="<h2>Würfelpools · Übersicht</h2>";const list=document.createElement("div");list.id="pool-list";pools.append(list);host.append(pools);renderPoolList();
+ // Zwei klare Arbeitsbereiche: Proben/Würfelpools und Charakterwerte.
+ const modeTabs=document.createElement("nav");modeTabs.className="character-mode-tabs";
+ const poolsTab=document.createElement("button");poolsTab.type="button";poolsTab.className="tab active";poolsTab.textContent="Pools & Proben";
+ const valuesTab=document.createElement("button");valuesTab.type="button";valuesTab.className="tab";valuesTab.textContent="Charakterwerte";
+ const poolsPane=document.createElement("section");poolsPane.className="character-pane";
+ const valuesPane=document.createElement("section");valuesPane.className="character-pane hidden";
+ // Probenwahl, Würfelpoolübersicht und Ergebnisanzeige gehören zusammen.
+ poolsPane.append(rollpanel,tabs,pools);
+ // Stammdaten, Attribute, Fertigkeiten und Zustandsmonitore liegen im zweiten Tab.
+ valuesPane.append(name,ag,initFields,defenses,rigNote,special,skills,condition,$("importPanel"),$("importPreview"));
+ modeTabs.append(poolsTab,valuesTab);host.append(modeTabs,poolsPane,valuesPane);
+ poolsTab.onclick=()=>{poolsPane.classList.remove("hidden");valuesPane.classList.add("hidden");poolsTab.classList.add("active");valuesTab.classList.remove("active")};
+ valuesTab.onclick=()=>{valuesPane.classList.remove("hidden");poolsPane.classList.add("hidden");valuesTab.classList.add("active");poolsTab.classList.remove("active")};
 }
 function addMonitor(host,label,arr,extra=0,ch){
  const block=document.createElement("div");block.className="monitor-block";
@@ -395,4 +413,44 @@ $("applyImport").onclick=()=>{
 const themeToggle=$("themeToggle");const storedTheme=localStorage.getItem("sr6-theme-mode")||"dark";document.body.classList.toggle("light",storedTheme==="light");if(themeToggle){themeToggle.checked=storedTheme==="light";themeToggle.addEventListener("change",()=>{const mode=themeToggle.checked?"light":"dark";document.body.classList.toggle("light",mode==="light");localStorage.setItem("sr6-theme-mode",mode)});}
 try{const saved=localStorage.getItem(STORAGE_KEY);if(saved){const parsed=JSON.parse(saved);if(Array.isArray(parsed))characters=parsed;}else{const legacy=localStorage.getItem("sr6-owlbear-characters-v181");if(legacy){characters=JSON.parse(legacy)||[];characters.forEach(c=>{c.physicaldice=Math.max(0,Number(c.physicaldice||1)-1);c.riggingdice=0;c.matrixdice=0;c.astraldice=0;});}}const db=localStorage.getItem(DATABASE_KEY);if(db){const parsedDb=JSON.parse(db);if(Array.isArray(parsedDb))databaseCharacters=parsedDb;}else databaseCharacters=characters.map(c=>JSON.parse(JSON.stringify(c)));if(!characters.length&&databaseCharacters.length){characters=databaseCharacters.map(c=>JSON.parse(JSON.stringify(c)));activeChar=0;}}catch(e){console.warn("Charakterdaten konnten nicht geladen werden",e)}
 characters.forEach(c=>{c.overwatch=Number(c.overwatch||0);c.riggerControl=Number(c.riggerControl||0);c.consoleRating=Number(c.consoleRating||0);});databaseCharacters.forEach(c=>{c.overwatch=Number(c.overwatch||0);c.riggerControl=Number(c.riggerControl||0);c.consoleRating=Number(c.consoleRating||0);});renderCharacters();renderCombat();
+</script>
+<script type="module">
+// Gemeinsame Datenbank pro Owlbear-Raum. Die Raum-Metadaten werden an alle
+// verbundenen Spieler verteilt. Die lokale Datenbank bleibt als Offline-Fallback erhalten.
+import OBR from "https://esm.sh/@owlbear-rodeo/sdk";
+const ROOM_KEY="com.romeosierra.shadowrun6/character-database";
+const DB_KEY="sr6-owlbear-character-database-v1";
+const LIVE_KEY="sr6-owlbear-characters-v2-preview";
+let ready=false,applying=false,lastStamp=0,timer=null,unsubscribe=null;
+const status=(msg,color)=>{const el=document.getElementById("syncStatus");if(el){el.textContent=msg;el.style.color=color||"";}};
+const copy=x=>JSON.parse(JSON.stringify(x));
+function localDb(){try{const v=JSON.parse(localStorage.getItem(DB_KEY)||"[]");return Array.isArray(v)?v:[];}catch{return [];}}
+function applyRemote(payload){if(!payload||!Array.isArray(payload.characters))return;applying=true;window.__sr6ApplyingRemote=true;try{
+ const oldActive=window.characters?.[window.activeChar]?.id;
+ window.databaseCharacters=copy(payload.characters);
+ localStorage.setItem(DB_KEY,JSON.stringify(window.databaseCharacters));
+ // Charaktere im Würfeltool werden ebenfalls aktualisiert; Auswahl anhand ID erhalten.
+ window.characters=copy(payload.characters);
+ const idx=window.characters.findIndex(c=>c.id===oldActive);
+ window.activeChar=idx>=0?idx:0;
+ localStorage.setItem(LIVE_KEY,JSON.stringify(window.characters));
+ if(typeof window.renderCharacters==="function")window.renderCharacters();
+ if(typeof window.renderDatabase==="function"&&document.getElementById("databaseView")&&!document.getElementById("databaseView").classList.contains("hidden"))window.renderDatabase();
+ }finally{window.__sr6ApplyingRemote=false;applying=false;lastStamp=Number(payload.updatedAt||0);}}
+async function push(){if(!ready||applying)return;try{
+ const chars=localDb();const payload={schema:1,updatedAt:Date.now(),characters:chars};
+ const size=new TextEncoder().encode(JSON.stringify(payload)).length;
+ if(size>14000){status("Zu viele Daten für Raum-Sync", "#ff858b");console.warn("SR6 room metadata payload too large",size);return;}
+ await OBR.room.setMetadata({[ROOM_KEY]:payload});lastStamp=payload.updatedAt;status("Mit Raum synchronisiert", "#42df91");
+ }catch(e){console.warn("Owlbear-Raumsynchronisierung fehlgeschlagen",e);status("Sync-Fehler – lokal gespeichert", "#ff858b");}}
+function schedule(){if(!ready||applying)return;clearTimeout(timer);status("Synchronisiere …", "#ffd166");timer=setTimeout(push,450);}
+window.sr6RoomSync={schedule,push};
+try{
+ await new Promise(resolve=>OBR.onReady(resolve));
+ ready=true;status("Verbinde mit Owlbear …", "#ffd166");
+ const metadata=await OBR.room.getMetadata();const remote=metadata?.[ROOM_KEY];const local=localDb();
+ if(remote&&Array.isArray(remote.characters)){if(Number(remote.updatedAt||0)>0){applyRemote(remote);status("Raumdaten geladen", "#42df91");}else schedule();}
+ else {if(local.length)await push();else status("Raum bereit · noch keine Charaktere", "#42df91");}
+ unsubscribe=OBR.room.onMetadataChange(meta=>{const incoming=meta?.[ROOM_KEY];if(!incoming||!Array.isArray(incoming.characters))return;const stamp=Number(incoming.updatedAt||0);if(stamp>lastStamp&&!applying){applyRemote(incoming);status("Änderungen anderer Spieler übernommen", "#42df91");}});
+}catch(e){console.warn("Owlbear SDK nicht verfügbar; lokale Speicherung aktiv",e);status("Nur lokal – außerhalb Owlbear", "#aab6c5");}
 </script></body></html>
