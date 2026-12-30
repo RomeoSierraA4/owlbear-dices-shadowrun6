@@ -1,14 +1,14 @@
 {
-  "name": "Shadowrun 6 Charakterwürfel",
-  "version": "1.7.7",
   "manifest_version": 1,
-  "description": "Shadowrun 6 Charakterwürfel mit regelkonformen Widerstandspools und kompakten Zustandsmonitoren. Vibecoded by Romeo Sierra A4.",
+  "name": "Shadowrun 6 Charakterwürfel",
+  "version": "1.8.0",
   "author": "Romeo Sierra A4",
-  "action": {
-    "title": "SR6 Würfel",
-    "icon": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/icon.png",
-    "popover": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/",
-    "width": 560,
-    "height": 820
+  "description": "Shadowrun 6 Würfeltool mit Charakterverwaltung, Würfelpool-Auswahl und Initiative.",
+  "icon": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/icon.png",
+  "homepage_url": "https://github.com/RomeoSierraa4/owlbear-dices-shadowrun6",
+  "popover": {
+    "url": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/index.html",
+    "width": 420,
+    "height": 760
   }
 }
