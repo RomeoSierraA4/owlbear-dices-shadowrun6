@@ -28,7 +28,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 
 .character-mode-tabs{display:flex;gap:6px;margin:8px 0}.character-mode-tabs .tab{flex:1}.character-pane{min-width:0}.sync-status{font-size:10px;color:var(--muted)}
 </style></head><body><div class="wrap">
-<header><img class="mark" src="./icon.png" alt="Drache"><div class="brand"><h1>SHADOWRUN 6 · CHARAKTERWÜRFEL</h1><div class="sub">Version 2.1.0 · Gemeinsame Charakterdatenbank und Charakter-Tabs</div></div><label class="theme-switch" title="Hell-/Dunkelmodus umschalten" aria-label="Hell-/Dunkelmodus umschalten"><input type="checkbox" id="themeToggle" aria-label="Hellmodus aktivieren"><span class="theme-icon sun" aria-hidden="true">☀</span><span class="theme-icon moon" aria-hidden="true">☾</span><span class="toggle-knob" aria-hidden="true"></span></label></header>
+<header><img class="mark" src="./icon.png" alt="Drache"><div class="brand"><h1>SHADOWRUN 6 · CHARAKTERWÜRFEL</h1><div class="sub">Sonderversion ATTACK · Waffenprofile und automatische Angriffssequenz</div></div><label class="theme-switch" title="Hell-/Dunkelmodus umschalten" aria-label="Hell-/Dunkelmodus umschalten"><input type="checkbox" id="themeToggle" aria-label="Hellmodus aktivieren"><span class="theme-icon sun" aria-hidden="true">☀</span><span class="theme-icon moon" aria-hidden="true">☾</span><span class="toggle-knob" aria-hidden="true"></span></label></header>
 <section class="panel hidden" id="importPanel">
  <div class="row between"><div><h2>Charakterbogen importieren</h2><div class="note">Digital erstellte oder ausgefüllte PDF-Datei</div></div><button class="primary" type="button" id="importPdfBtn">PDF auswählen</button></div>
  <input id="importPdfFile" type="file" accept="application/pdf,.pdf" class="hidden">
@@ -40,7 +40,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  <div class="note" style="margin-top:8px">Nur erkannte Werte werden vorgeschlagen. Bitte kontrolliere die Zuordnung vor dem Übernehmen.</div>
  <div class="row" style="margin-top:10px"><button type="button" id="cancelImport">Abbrechen</button><button type="button" class="primary" id="applyImport">Werte übernehmen</button></div>
 </section>
-<div class="row between" id="topNavigation"><nav class="tabs" id="mainTabs"><button type="button" class="tab active" id="showdice" data-main="characters">Würfeltool</button><button type="button" class="tab" id="showinitiative" data-main="initiative">Initiative</button></nav><span id="syncStatus" class="muted" title="Synchronisierung über den aktuellen Owlbear-Raum">Nur lokal</span><button type="button" class="tab" id="showdatabase" data-main="database">Charakterdatenbank</button></div>
+<div class="row between" id="topNavigation"><nav class="tabs" id="mainTabs"><button type="button" class="tab active" id="showdice" data-main="characters">Würfeltool</button><button type="button" class="tab" id="showinitiative" data-main="initiative">Initiative</button><button type="button" class="tab" id="showattack" data-main="attack">Attack</button></nav><span id="syncStatus" class="muted" title="Synchronisierung über den aktuellen Owlbear-Raum">Nur lokal</span><button type="button" class="tab" id="showdatabase" data-main="database">Charakterdatenbank</button></div>
 <section id="characterView" class="view">
  <div class="row between" style="margin:8px 0"><div class="tabs subtabs" id="characterTabs"></div></div>
  <div id="characterBody"></div>
@@ -52,10 +52,31 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
  <div class="section"><div class="row between"><h2>Teilnehmer</h2><button id="addcombatant">+ Add Combatant</button></div><div id="combatants"></div></div>
  <div class="actions"><button id="nextpass">Nächster Durchgang (−10)</button><button id="nextround">Neue Kampfrunde</button><button id="clearcombat">Kampf leeren</button></div>
  </div>
- <div class="panel hidden" id="npcform"><h2>NSC hinzufügen</h2><div class="grid2"><div class="field"><label>Name</label><input id="npcname" placeholder="NSC-Name"></div><div class="field"><label>Grundreaktion</label><input id="npcbase" type="number" value="8"></div><div class="field"><label>Initiativwürfel</label><input id="npcdice" type="number" value="1"></div></div><button class="primary" id="savenpc" style="margin-top:8px;width:100%">NSC übernehmen</button></div>
+ <div class="panel hidden" id="npcform"><h2>NSC hinzufügen</h2><div class="grid2"><div class="field"><label>Name</label><input id="npcname" placeholder="NSC-Name"></div><div class="field"><label>Grundreaktion</label><input id="npcbase" type="number" value="8"></div><div class="field"><label>Initiativwürfel</label><input id="npcdice" type="number" value="1"></div><div class="field"><label>Verteidigungswert (VR)</label><input id="npcvr" type="number" min="0" value="8"></div><div class="field"><label>Verteidigungspool</label><input id="npcdefense" type="number" min="0" value="8"></div><div class="field"><label>Schadenswiderstand</label><input id="npcsoak" type="number" min="0" value="8"></div></div><button class="primary" id="savenpc" style="margin-top:8px;width:100%">NSC übernehmen</button></div>
+</section>
+<section id="attackView" class="view hidden">
+ <div class="panel">
+  <div class="row between"><h2>Attack · Angriffssequenz</h2><span class="muted">Angriff → Ausweichen → Schadenswiderstand</span></div>
+  <div class="grid2">
+   <div class="field"><label>Aktiver Spielercharakter</label><select id="attackCharacter"></select></div>
+   <div class="field"><label>Gegner aus Initiative</label><select id="attackTarget"></select></div>
+  </div>
+  <div class="section"><div class="row between"><h2>Waffen</h2><button type="button" id="addWeapon">+ Waffe</button></div><div id="weaponList"></div>
+   <div id="weaponEditor" class="panel hidden"><h2>Waffe bearbeiten</h2><div class="field"><label>Name</label><input id="weaponName" placeholder="z. B. Ares Predator VI"></div>
+    <div class="grid2 section"><div class="field"><label>Angriffsfertigkeit</label><select id="weaponSkill"><option>Feuerwaffen</option><option>Nahkampf</option><option>Exotische Waffen</option></select></div><div class="field"><label>Attribut</label><select id="weaponAttribute"><option>Geschicklichkeit</option><option>Stärke</option></select></div></div>
+    <div class="grid2 section"><div class="field"><label>Schaden (Zahl)</label><input id="weaponDamage" type="number" min="0" value="3"></div><div class="field"><label>Schadensart</label><select id="weaponDamageType"><option value="K">Körperlich (K)</option><option value="G">Geistig (G)</option></select></div></div>
+    <div class="section"><label>Angriffswerte nach Distanz (AR)</label><div class="grid2"><div class="field"><label>Kurze Distanz</label><input id="arShort" type="number" min="0" value="0"></div><div class="field"><label>Mittlere Distanz</label><input id="arMedium" type="number" min="0" value="0"></div><div class="field"><label>Weite Distanz</label><input id="arLong" type="number" min="0" value="0"></div><div class="field"><label>Extreme Distanz</label><input id="arExtreme" type="number" min="0" value="0"></div></div></div>
+    <div class="actions section"><button type="button" class="primary" id="saveWeapon">Waffe speichern</button><button type="button" id="cancelWeapon">Abbrechen</button></div>
+   </div>
+  </div>
+  <div class="section grid2"><div class="field"><label>Waffe</label><select id="attackWeapon"></select></div><div class="field"><label>Distanz</label><select id="attackRange"><option value="short">Kurz</option><option value="medium">Mittel</option><option value="long">Weit</option><option value="extreme">Extrem</option></select></div></div>
+  <div class="grid2 section"><div class="field"><label>Angriffsmodifikator (+/−)</label><input id="attackModifier" type="number" value="0"></div><div class="field"><label>Edge ausgeben?</label><select id="attackEdge"><option value="no">Nein</option><option value="yes">Ja · Sechsen explodieren</option></select></div></div>
+  <button type="button" class="primary bigroll" id="runAttack">⚔ ANGRIFFSSEQUENZ WÜRFELN</button>
+  <div id="attackResult" class="panel section"><strong>Noch kein Angriff</strong><div class="note">Wähle Charakter, NSC, Waffe und Distanz.</div></div>
+ </div>
 </section>
 </div>
-<div class="buildstamp">Version <strong>2.1.0</strong> · Gemeinsame Charakterdatenbank</div>
+<div class="buildstamp">Version <strong>2.1.1</strong> · Würfeltool repariert</div>
 <script>
 const $=id=>document.getElementById(id);
 window.characters=[];window.databaseCharacters=[];
@@ -92,8 +113,8 @@ function persistCharacters(){try{
  }catch(e){saveState="error";renderSaveIndicators();}}
 function markCharactersDirty(){if(window.__sr6ApplyingRemote)return;saveState="dirty";renderSaveIndicators();clearTimeout(window.__sr6SaveTimer);window.__sr6SaveTimer=setTimeout(persistCharacters,250);}
 function renderSaveIndicators(){document.querySelectorAll("[data-save-indicator]").forEach(el=>{el.textContent=saveState==="saved"?"✓":saveState==="dirty"?"●":"!";el.title=saveState==="saved"?"Charakterdaten gespeichert":saveState==="dirty"?"Änderungen werden gespeichert":"Speichern fehlgeschlagen";el.style.color=saveState==="saved"?"#42df91":saveState==="dirty"?"#ffd166":"#ff858b";});}
-let characters=[],activeChar=0,activeSub="allgemein",combatants=[],round=1;Object.defineProperty(window,"characters",{get:()=>characters,set:v=>{characters=v;}});Object.defineProperty(window,"activeChar",{get:()=>activeChar,set:v=>{activeChar=v;}});window.renderCharacters=renderCharacters;window.renderDatabase=renderDatabase;
-function makeCharacter(name=""){return {id:"c"+Date.now()+Math.random(),name,attrs:Object.fromEntries(ATTRS.map(a=>[a,0])),armor:0,toxinProtection:0,overwatch:0,riggerControl:0,consoleRating:0,skills:[],physicaldice:0,riggingdice:0,matrixdice:0,astraldice:0,magic:0,resonance:0,extraPhysical:0,physicalDamage:Array(10).fill(false),mentalDamage:Array(10).fill(false),edgeRoll:false}}
+let characters=[],activeChar=0,activeSub="allgemein",combatants=[],round=1,editingWeaponIndex=-1;Object.defineProperty(window,"characters",{get:()=>characters,set:v=>{characters=v;}});Object.defineProperty(window,"activeChar",{get:()=>activeChar,set:v=>{activeChar=v;}});window.renderCharacters=renderCharacters;window.renderDatabase=renderDatabase;
+function makeCharacter(name=""){return {weapons:[],id:"c"+Date.now()+Math.random(),name,attrs:Object.fromEntries(ATTRS.map(a=>[a,0])),armor:0,toxinProtection:0,overwatch:0,riggerControl:0,consoleRating:0,skills:[],physicaldice:0,riggingdice:0,matrixdice:0,astraldice:0,magic:0,resonance:0,extraPhysical:0,physicalDamage:Array(10).fill(false),mentalDamage:Array(10).fill(false),edgeRoll:false}}
 function active(){return characters[activeChar]}
 function attr(ch,name){return Number(ch.attrs[name]||0)}
 function skill(ch,name){const s=ch.skills.find(x=>x.name===name);return s?Number(s.value)||0:0}
@@ -105,7 +126,14 @@ function calc(ch,p){
  if(p[3]==="toxin")return Math.max(0,attr(ch,"Konstitution")+attr(ch,"Willenskraft")+Number(ch.toxinProtection||0));
  const a=p[2]==="Magie"?ch.magic:attr(ch,p[2]);return Math.max(0,a+(p[1]?skill(ch,p[1]):0))
 }
-function showMain(which){$("characterView").classList.toggle("hidden",which!=="characters");$("initiativeView").classList.toggle("hidden",which!=="initiative");$("databaseView").classList.toggle("hidden",which!=="database");document.querySelectorAll("[data-main]").forEach(b=>b.classList.toggle("active",b.dataset.main===which));if(which==="database")renderDatabase();}
+function showMain(which){
+ if(which==="characters"&&!characters.length&&Array.isArray(databaseCharacters)&&databaseCharacters.length){
+  characters=databaseCharacters.map(c=>JSON.parse(JSON.stringify(c)));activeChar=0;persistCharacters();
+ }
+ $("characterView").classList.toggle("hidden",which!=="characters");$("initiativeView").classList.toggle("hidden",which!=="initiative");$("databaseView").classList.toggle("hidden",which!=="database");$("attackView").classList.toggle("hidden",which!=="attack");document.querySelectorAll("[data-main]").forEach(b=>b.classList.toggle("active",b.dataset.main===which));
+ if(which==="characters"&&characters.length){renderCharacters();}
+ if(which==="database")renderDatabase();if(which==="attack")renderAttack();
+}
 // Hauptnavigation: explizite Handler plus Delegation als Fallback für eingebettete Webviews.
 function addCharacter(){
  characters.push(makeCharacter(""));
@@ -115,15 +143,15 @@ function addCharacter(){
  renderCharacters();
 }
 $("showdice").type="button";
-$("showinitiative").type="button";
+$("showinitiative").type="button";$("showattack").type="button";
 $("showdice").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("characters");});
-$("showinitiative").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("initiative");});$("showdatabase").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("database");});
+$("showinitiative").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("initiative");});$("showattack").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("attack");});$("showdatabase").addEventListener("click",ev=>{ev.preventDefault();ev.stopPropagation();showMain("database");});
 $("createDatabaseCharacter").addEventListener("click",()=>{const c=makeCharacter("");databaseCharacters.push(c);characters.push(JSON.parse(JSON.stringify(c)));activeChar=characters.length-1;activeSub="allgemein";localStorage.setItem(DATABASE_KEY,JSON.stringify(databaseCharacters));persistCharacters();showMain("characters");renderCharacters();});
 document.addEventListener("click",ev=>{
  const button=ev.target.closest("button");
  if(!button)return;
  if(button.id==="showdice"){showMain("characters");}
- else if(button.id==="showinitiative"){showMain("initiative");} else if(button.id==="showdatabase"){showMain("database");}
+ else if(button.id==="showinitiative"){showMain("initiative");} else if(button.id==="showattack"){showMain("attack");} else if(button.id==="showdatabase"){showMain("database");}
 });
 let databaseEditId=null;
 // Jede geänderte Eingabe wird lokal gespeichert und anschließend in den Owlbear-Raum übertragen.
@@ -180,7 +208,7 @@ function renderCharacters(){
  if(characters.length){activeChar=Math.max(0,Math.min(Number(activeChar)||0,characters.length-1));}
  persistCharacters();
  const tabs=$("characterTabs");tabs.replaceChildren();
- characters.forEach((c,i)=>{const b=document.createElement("button");b.className="tab"+(i===activeChar?" active":"");b.type="button";const tabName=document.createElement("span");tabName.textContent=c.name||"SC "+(i+1);const saved=document.createElement("span");saved.dataset.saveIndicator="";saved.style.marginLeft="6px";saved.textContent="✓";saved.title="Charakterdaten gespeichert";const remove=document.createElement("span");remove.textContent="×";remove.title="SC aus dem Würfeltool entfernen (bleibt in der Charakterdatenbank)";remove.setAttribute("role","button");remove.setAttribute("aria-label","SC aus dem Würfeltool entfernen");remove.style.cssText="display:inline-flex;align-items:center;justify-content:center;margin-left:8px;width:17px;height:17px;border-radius:50%;font-size:15px;line-height:1;color:#ff858b;background:#351b22;cursor:pointer";remove.onclick=ev=>{ev.preventDefault();ev.stopPropagation();removeDiceCharacter(i)};b.append(tabName,saved,remove);b.onclick=()=>{activeChar=i;activeSub="allgemein";renderCharacters()};tabs.append(b)});
+ characters.forEach((c,i)=>{const b=document.createElement("button");b.className="tab"+(i===activeChar?" active":"");b.type="button";const tabName=document.createElement("span");tabName.textContent=c.name||"SC "+(i+1);const saved=document.createElement("span");saved.dataset.saveIndicator="";saved.style.marginLeft="6px";saved.textContent="✓";saved.title="Charakterdaten gespeichert";const remove=document.createElement("span");remove.textContent="×";remove.title="SC aus dem Würfeltool entfernen (bleibt in der Charakterdatenbank)";remove.setAttribute("role","button");remove.setAttribute("aria-label","SC aus dem Würfeltool entfernen");remove.style.cssText="display:inline-flex;align-items:center;justify-content:center;margin-left:8px;width:17px;height:17px;border-radius:50%;font-size:15px;line-height:1;color:#ff858b;background:#351b22;cursor:pointer";remove.onclick=ev=>{ev.preventDefault();ev.stopPropagation();removeDiceCharacter(i)};b.append(tabName,saved,remove);b.onclick=()=>{activeChar=i;activeSub="allgemein";showMain("characters");renderCharacters()};tabs.append(b)});
  if(!characters.length){$("importPanel").classList.add("hidden");$("importPreview").classList.add("hidden");const b=document.createElement("div");b.className="panel";b.textContent="Öffne die Charakterdatenbank und lege dort einen neuen Charakter an."; $("characterBody").replaceChildren(b);return}
  renderCharacterBody();
 }
@@ -210,8 +238,13 @@ function renderCharacterBody(){
  // Stammdaten, Attribute, Fertigkeiten und Zustandsmonitore liegen im zweiten Tab.
  valuesPane.append(name,ag,initFields,defenses,rigNote,special,skills,condition,$("importPanel"),$("importPreview"));
  modeTabs.append(poolsTab,valuesTab);host.append(modeTabs,poolsPane,valuesPane);
- poolsTab.onclick=()=>{poolsPane.classList.remove("hidden");valuesPane.classList.add("hidden");poolsTab.classList.add("active");valuesTab.classList.remove("active")};
+ poolsTab.onclick=()=>{poolsPane.classList.remove("hidden");valuesPane.classList.add("hidden");poolsTab.classList.add("active");valuesTab.classList.remove("active");renderPoolList()};
  valuesTab.onclick=()=>{valuesPane.classList.remove("hidden");poolsPane.classList.add("hidden");valuesTab.classList.add("active");poolsTab.classList.remove("active")};
+ // Rebind after moving the controls into their final visible container. This prevents
+ // stale handlers/references in embedded Owlbear webviews after switching characters.
+ renderPoolList();
+ const rollButton=$("rollbutton");
+ if(rollButton){rollButton.type="button";rollButton.onclick=(ev)=>{ev.preventDefault();const p=selectedProbe();if(!active()||!p){$("lastlabel").textContent="Keine Probe ausgewählt";$("lastresult").textContent="Bitte zuerst eine Kategorie und danach eine Probe auswählen.";return;}const total=Math.max(0,Number($("rollpool").value||0)+Number($("rollmod").value||0));const action=probeAction(p);doRoll(total,active().name||"SC",action,0,$("rolledge").checked,$("rollglitch").checked,injuryPenalty(active()),$("poolformula").textContent,Number(document.querySelector('input[name="fatedie"]:checked')?.value||0),document.querySelector('input[name="fatemode"]:checked')?.value||"add");};}
 }
 function addMonitor(host,label,arr,extra=0,ch){
  const block=document.createElement("div");block.className="monitor-block";
@@ -286,13 +319,38 @@ function showComparison(a,b,an,bn,action,formula){$("lastlabel").textContent=an+
 function doRoll(n,name,action,threshold,edge,glitchCheck,wound=0,breakdown="",fateCount=0,fateMode="add"){const r=rollResult(n,edge,fateCount,fateMode),g=glitchCheck&&r.glitch,crit=g&&r.hits===0;$("lastlabel").textContent=name+" · "+action;$("lastresult").textContent=r.hits+" Erfolge";$("lastdetail").textContent=r.dice.length+" normale W6 + "+r.fate.length+" Schicksalswürfel · "+(crit?"Kritischer Patzer":g?"Patzer":"kein Patzer");$("poolformula").textContent=breakdown+" | Gewürfelt: "+r.dice.length+" normale Würfel, Schicksalswürfel "+(r.fate.length?r.fate.join(", "):"keine")+". Schicksalswürfel: 5=3 Erfolge; bei 1 werden alle 5en ignoriert."; $("clock").textContent=new Date().toLocaleTimeString("de-DE");$("dice").replaceChildren();r.dice.forEach(x=>{const d=document.createElement("span");d.className="die"+(x>=5?" hit":"")+(x===1&&g?" one":"");d.textContent=x;$("dice").append(d)});r.fate.forEach(x=>{const d=document.createElement("span");d.className="die"+(x===5?" hit":"")+(x===1?" one":"");d.style.borderWidth="3px";d.title="Schicksalswürfel";d.textContent="★"+x;$("dice").append(d)});}
 
 function rollD(n){return Array.from({length:n},()=>Math.floor(Math.random()*6)+1)}
-function renderCombat(){const host=$("combatants");host.replaceChildren();combatants.sort((a,b)=>(b.total??-999)-(a.total??-999));combatants.forEach(c=>{const r=document.createElement("div");r.className="combatant";const nm=document.createElement("div");nm.innerHTML="<strong></strong><div class='muted'></div>";nm.querySelector("strong").textContent=c.name;nm.querySelector(".muted").textContent=c.isPC?"SC · Physisch": "NSC · Grundreaktion "+c.base+" · "+c.dice+"W6";const input=document.createElement("input");input.type="number";input.placeholder="Initiative";input.value=c.total??"";input.onchange=()=>{c.total=input.value===""?null:Number(input.value);renderCombat()};r.append(nm,input);host.append(r)})}
+function renderCombat(){const host=$("combatants");host.replaceChildren();combatants.sort((a,b)=>(b.total??-999)-(a.total??-999));combatants.forEach(c=>{const r=document.createElement("div");r.className="combatant";const nm=document.createElement("div");nm.innerHTML="<strong></strong><div class='muted'></div>";nm.querySelector("strong").textContent=c.name;nm.querySelector(".muted").textContent=c.isPC?"SC · Physisch": "NSC · Grundreaktion "+c.base+" · "+c.dice+"W6 · VR "+(c.defensePool??"?")+" · Widerstand "+(c.soakPool??"?");const input=document.createElement("input");input.type="number";input.placeholder="Initiative";input.value=c.total??"";input.onchange=()=>{c.total=input.value===""?null:Number(input.value);renderCombat()};r.append(nm,input);if(!c.isPC){const vr=document.createElement("input");vr.type="number";vr.min=0;vr.placeholder="VR";vr.title="Verteidigungswert (VR)";vr.value=c.defenseRating??0;vr.onchange=()=>{c.defenseRating=Math.max(0,Number(vr.value)||0);renderAttack();};const soak=document.createElement("input");soak.type="number";soak.min=0;soak.placeholder="Widerstand";soak.title="Schadenswiderstandspool";soak.value=c.soakPool??0;soak.onchange=()=>{c.soakPool=Math.max(0,Number(soak.value)||0);renderAttack();};const def=document.createElement("input");def.type="number";def.min=0;def.placeholder="Verteidigung";def.title="Verteidigungspool";def.value=c.defensePool??0;def.onchange=()=>{c.defensePool=Math.max(0,Number(def.value)||0);renderAttack();};r.append(nm,input,vr,def,soak);}else r.append(nm,input);host.append(r)});if(typeof renderAttack==="function")renderAttack();}
 $("rollinitiative").onclick=()=>{const pcs=characters.map(c=>({id:c.id,name:c.name||"SC",isPC:true,base:attr(c,"Reaktion")+attr(c,"Intuition")+injuryPenalty(c),dice:1+Math.max(0,Number(c.physicaldice||0))}));const npcs=combatants.filter(c=>!c.isPC);combatants=[...pcs,...npcs];combatants.forEach(c=>{const dice=rollD(c.dice);c.total=c.base+dice.reduce((a,b)=>a+b,0)});renderCombat()};
 $("addcombatant").onclick=()=>$("npcform").classList.toggle("hidden");
-$("savenpc").onclick=()=>{const name=$("npcname").value.trim();if(!name)return;combatants.push({id:"n"+Date.now(),name,isPC:false,base:Number($("npcbase").value)||0,dice:Math.max(1,Number($("npcdice").value)||1),total:null});$("npcform").classList.add("hidden");$("npcname").value="";renderCombat()};
+$("savenpc").onclick=()=>{const name=$("npcname").value.trim();if(!name)return;combatants.push({id:"n"+Date.now(),name,isPC:false,base:Number($("npcbase").value)||0,dice:Math.max(1,Number($("npcdice").value)||1),defenseRating:Math.max(0,Number($("npcvr").value)||0),defensePool:Math.max(0,Number($("npcdefense").value)||0),soakPool:Math.max(0,Number($("npcsoak").value)||0),total:null});$("npcform").classList.add("hidden");$("npcname").value="";renderCombat()};
 $("nextpass").onclick=()=>{combatants.forEach(c=>{if(c.total!==null)c.total-=10});renderCombat()};
 $("nextround").onclick=()=>{round++;$("roundlabel").textContent="Kampfrunde "+round;combatants.forEach(c=>c.total=null);renderCombat()};
 $("clearcombat").onclick=()=>{combatants=[];round=1;$("roundlabel").textContent="Kampfrunde 1";renderCombat()};
+
+// Attack-Sonderversion: Waffen liegen im jeweiligen Charakterdatensatz und werden mit der Raum-Synchronisierung geteilt.
+function attackCharacter(){return characters.find(c=>c.id===$("attackCharacter").value)||characters[activeChar]||null;}
+function renderAttack(){
+ const cs=$("attackCharacter"),old=cs.value;cs.replaceChildren();characters.forEach((c,i)=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name||"SC "+(i+1);cs.append(o)});if(characters.some(c=>c.id===old))cs.value=old;else if(active())cs.value=active().id;
+ const ts=$("attackTarget"),oldT=ts.value;ts.replaceChildren();combatants.filter(c=>!c.isPC).forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;ts.append(o)});if(combatants.some(c=>!c.isPC&&c.id===oldT))ts.value=oldT;
+ renderWeaponList();
+}
+function renderWeaponList(){const c=attackCharacter(),host=$("weaponList"),sel=$("attackWeapon");host.replaceChildren();sel.replaceChildren();if(!c){host.textContent="Lege zuerst einen Spielercharakter an.";return;}c.weapons=Array.isArray(c.weapons)?c.weapons:[];if(!c.weapons.length){host.textContent="Noch keine Waffen hinterlegt.";}c.weapons.forEach((w,i)=>{const row=document.createElement("div");row.className="poolrow";const info=document.createElement("div");const strong=document.createElement("strong");strong.textContent=w.name;const desc=document.createElement("div");desc.className="desc";desc.textContent=`${w.skill} + ${w.attribute} · AR ${w.ar.short}/${w.ar.medium}/${w.ar.long}/${w.ar.extreme} · Schaden ${w.damage}${w.damageType}`;info.append(strong,desc);const actions=document.createElement("div");actions.className="actions";const edit=document.createElement("button");edit.textContent="Bearbeiten";edit.onclick=()=>openWeaponEditor(i);const del=document.createElement("button");del.textContent="×";del.title="Waffe löschen";del.onclick=()=>{if(confirm(`Waffe „${w.name}“ löschen?`)){c.weapons.splice(i,1);markCharactersDirty();renderWeaponList();}};actions.append(edit,del);row.append(info,actions);host.append(row);const o=document.createElement("option");o.value=String(i);o.textContent=w.name;sel.append(o)});
+}
+function openWeaponEditor(i=-1){editingWeaponIndex=i;const c=attackCharacter(),w=i>=0?c.weapons[i]:{name:"",skill:"Feuerwaffen",attribute:"Geschicklichkeit",damage:3,damageType:"K",ar:{short:0,medium:0,long:0,extreme:0}};$("weaponEditor").classList.remove("hidden");$("weaponName").value=w.name;$("weaponSkill").value=w.skill;$("weaponAttribute").value=w.attribute;$("weaponDamage").value=w.damage;$("weaponDamageType").value=w.damageType;["short","medium","long","extreme"].forEach(k=>$("ar"+k[0].toUpperCase()+k.slice(1)).value=w.ar?.[k]??0);}
+$("addWeapon").onclick=()=>openWeaponEditor(-1);$("cancelWeapon").onclick=()=>$("weaponEditor").classList.add("hidden");
+$("saveWeapon").onclick=()=>{const c=attackCharacter();if(!c)return;const w={name:$("weaponName").value.trim(),skill:$("weaponSkill").value,attribute:$("weaponAttribute").value,damage:Math.max(0,Number($("weaponDamage").value)||0),damageType:$("weaponDamageType").value,ar:{short:0,medium:0,long:0,extreme:0}};["short","medium","long","extreme"].forEach(k=>w.ar[k]=Math.max(0,Number($("ar"+k[0].toUpperCase()+k.slice(1)).value)||0));if(!w.name){alert("Bitte einen Waffennamen eingeben.");return;}c.weapons=Array.isArray(c.weapons)?c.weapons:[];if(editingWeaponIndex<0)c.weapons.push(w);else c.weapons[editingWeaponIndex]=w;$("weaponEditor").classList.add("hidden");markCharactersDirty();renderWeaponList();};
+$("attackCharacter").onchange=renderWeaponList;
+function rollAttackDice(n,edge){let dice=rollD(Math.max(0,Math.min(100,n)));if(edge){let extra=dice.filter(x=>x===6).length;while(extra>0){extra--;const x=rollD(1)[0];dice.push(x);if(x===6)extra++;}}return {dice,hits:dice.filter(x=>x>=5).length,ones:dice.filter(x=>x===1).length};}
+function attackLine(title,result,pool){return `<div class="poolrow"><div><strong>${title}</strong><div class="desc">Pool ${pool} · Würfel ${result.dice.join(", ")||"—"}</div></div><span class="count">${result.hits} Erfolge</span></div>`;}
+$("runAttack").onclick=()=>{
+ const c=attackCharacter(),target=combatants.find(x=>!x.isPC&&x.id===$("attackTarget").value),w=c?.weapons?.[Number($("attackWeapon").value)];if(!c||!w||!target){alert("Bitte Spielercharakter, Waffe und einen NSC aus der Initiative auswählen.");return;}if(!Number.isFinite(Number(target.defensePool))||!Number.isFinite(Number(target.soakPool))||!Number.isFinite(Number(target.defenseRating))){alert("Beim NSC fehlen Verteidigungspool (VR) oder Schadenswiderstand. Ergänze die Werte im Initiative-Tab.");return;}
+ const range=$("attackRange").value,ar=w.ar?.[range]||0,mod=Number($("attackModifier").value)||0,base=skill(c,w.skill)+attr(c,w.attribute)+injuryPenalty(c),attackPool=Math.max(0,base+mod),edge=$("attackEdge").value==="yes";
+ const a=rollAttackDice(attackPool,edge),d=rollAttackDice(Number(target.defensePool),false),net=Math.max(0,a.hits-d.hits),rawDamage=Number(w.damage)+net,s=rollAttackDice(Number(target.soakPool),false),finalDamage=Math.max(0,rawDamage-s.hits);
+ const host=$("attackResult");host.replaceChildren();const h=document.createElement("h2");h.textContent=`${w.name} gegen ${target.name}`;host.append(h);const meta=document.createElement("div");meta.className="note";meta.textContent=`Distanz: ${$("attackRange").selectedOptions[0].textContent} · AR ${ar} · Schaden ${w.damage}${w.damageType} + Nettoerfolge ${net}`;host.append(meta);const edgeNote=document.createElement("div");edgeNote.className="note";const delta=ar-Number(target.defenseRating||0);edgeNote.textContent=delta>=4?`AR ${ar} liegt mindestens 4 über VR ${target.defenseRating}: Angreifer erhält 1 Edge.`:delta<=-4?`VR ${target.defenseRating} liegt mindestens 4 über AR ${ar}: Verteidiger erhält 1 Edge.`:`AR/VR-Differenz ${delta}: kein Edge aus dem Vergleich.`;host.append(edgeNote);
+ const lines=document.createElement("div");lines.innerHTML=attackLine("1 · Angriff",a,attackPool)+attackLine("2 · Ausweichen",d,Number(target.defensePool))+`<div class="poolrow"><div><strong>Nettoerfolge</strong><div class="desc">Angriffserfolge − Ausweichenserfolge</div></div><span class="count">${net}</span></div>`+attackLine("3 · Schadenswiderstand",s,Number(target.soakPool));host.append(lines);
+ const final=document.createElement("div");final.className="condition-summary";final.style.fontSize="16px";final.textContent=`Finaler Schaden: ${finalDamage}${w.damageType} (${rawDamage}${w.damageType} − ${s.hits} Widerstandserfolge)`;host.append(final);
+ const rule=document.createElement("div");rule.className="note";rule.style.marginTop="7px";rule.textContent="Automatische Abfolge: Angriffswurf gegen den eingetragenen Verteidigungspool; Nettoerfolge erhöhen den Waffenschaden; Schadenswiderstandserfolge reduzieren den Schaden. Der AR/VR-Vergleich wird separat ausgewiesen; ein Edge-Vorteil entsteht bei einer Differenz von mindestens 4 Punkten. Der Edge-Vorteil wird nicht automatisch als Edge ausgegeben.";host.append(rule);
+};
 
 // PDF-Import: extrahiert Text aus digital erstellten PDFs. Werte werden erst nach Vorschau übernommen.
 let pendingPdfImport=null;

@@ -1,14 +1,14 @@
 {
   "manifest_version": 1,
   "name": "Shadowrun 6 Charakterwürfel",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "author": "Romeo Sierra A4",
-  "description": "Shadowrun 6 Würfeltool mit gemeinsamer Charakterdatenbank und Live-Synchronisierung im Owlbear-Raum.",
+  "description": "Shadowrun 6 Würfeltool mit Charakterdatenbank und reparierter Charakter-Probenansicht.",
   "icon": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/icon.png",
   "homepage_url": "https://github.com/RomeoSierraa4/owlbear-dices-shadowrun6",
   "popover": {
     "url": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/index.html",
-    "width": 420,
-    "height": 760
+    "width": 440,
+    "height": 820
   }
 }
