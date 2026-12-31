@@ -4,10 +4,12 @@
   "version": "0.9.6",
   "author": "Romeo Sierra A4",
   "description": "Einfaches Shadowrun 6 Würfeltool mit Initiative, Edge- und Schicksalswürfelfunktionen.",
-  "icon": "icon.png",
+  "icon": "/icon.png",
   "homepage_url": "https://github.com/RomeoSierraa4/owlbear-dices-shadowrun6",
-  "popover": {
-    "url": "index.html",
+  "action": {
+    "title": "SR6 Würfeltool",
+    "icon": "/icon.png",
+    "popover": "/index.html",
     "width": 420,
     "height": 700
   }
