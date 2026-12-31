@@ -1,7 +1,7 @@
 {
   "manifest_version": 1,
-  "name": "Owlbear Würfeltool 0.9.4",
-  "version": "0.9.4",
+  "name": "Owlbear Würfeltool 0.9.5",
+  "version": "0.9.5",
   "author": "Romeo Sierra A4",
   "description": "Shadowrun 6 Würfeltool mit Initiativeverwaltung, Edge- und Schicksalswürfelfunktionen.",
   "icon": "icon.png",
