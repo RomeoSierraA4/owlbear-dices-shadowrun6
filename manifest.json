@@ -1,14 +1,14 @@
 {
   "manifest_version": 1,
-  "name": "Shadowrun 6 Charakterwürfel",
-  "version": "2.2.0",
+  "name": "Owlbear Würfeltool 0.9",
+  "version": "0.9.0",
   "author": "Romeo Sierra A4",
-  "description": "Shadowrun 6 Würfeltool mit Edge-Boost-Auswahl nach Würfen, Initiativeverwaltung und Charakterdatenbank.",
-  "icon": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/icon.png",
+  "description": "Kompaktes Shadowrun 6 Würfeltool mit manuellem Würfelpool und Initiativeverwaltung.",
+  "icon": "icon.png",
   "homepage_url": "https://github.com/RomeoSierraa4/owlbear-dices-shadowrun6",
   "popover": {
-    "url": "https://romeosierraa4.github.io/owlbear-dices-shadowrun6/index.html",
+    "url": "index.html",
     "width": 420,
-    "height": 760
+    "height": 700
   }
 }
