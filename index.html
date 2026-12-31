@@ -3,28 +3,44 @@
 :root{color-scheme:dark;--panel:#17212c;--line:#3a4a5d;--muted:#aab6c5;--red:#e43e45;--green:#42df91;--gold:#ffd166}
 *{box-sizing:border-box}body{margin:0;padding:9px 8px 42px;background:linear-gradient(150deg,#202c39,#090d12 65%);color:#f3f6fa;font:13px/1.35 system-ui,sans-serif}.wrap{max-width:760px;margin:auto}header{display:flex;align-items:center;gap:10px;padding:3px 2px 10px}.mark{width:38px;height:38px;object-fit:contain}.brand{border-left:3px solid var(--red);padding-left:10px;flex:1}h1{font-size:17px;margin:0;font-weight:900}.sub,.muted,.note{color:var(--muted);font-size:10px}.panel{background:linear-gradient(145deg,#1c2733,#121a23);border:1px solid var(--line);border-radius:11px;padding:10px;margin-bottom:8px}h2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}.tabs{display:flex;gap:5px;margin:8px 0}.tab,button{background:#202d3b;border:1px solid #536478;color:#f5f7fa;border-radius:7px;padding:8px 10px;font-weight:800;cursor:pointer}.tab{font-size:11px;color:var(--muted);flex:1}.tab.active{background:#641e25;border:2px solid var(--red);color:white}button.primary{background:linear-gradient(#e94b50,#a91f2b);border:1px solid #ff6067}input{width:100%;min-width:0;background:#0b1118;color:white;border:1px solid #526276;border-radius:7px;padding:8px;font:700 14px system-ui}label{display:block;color:var(--muted);font-size:10px;font-weight:800;margin:0 0 4px;text-transform:uppercase;letter-spacing:.04em}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.field{min-width:0}.section{border-top:1px solid var(--line);padding-top:9px;margin-top:9px}.row{display:flex;align-items:center;gap:8px}.between{justify-content:space-between}.bigroll{width:100%;font-size:18px;padding:13px;margin-top:10px}.hidden{display:none!important}.die{border:1.5px solid #aeb9c7;border-radius:6px;width:28px;height:28px;display:inline-grid;place-items:center;font-weight:900;margin:3px}.die.hit{color:var(--green);border-color:var(--green)}.die.one{color:#ff858b;border-color:var(--red)}.die.fate{color:var(--gold);border-color:var(--gold)}.result{font-size:20px;font-weight:900;color:var(--gold)}.combatant{background:#0d151e;border:1px solid var(--line);border-radius:8px;padding:8px;margin:7px 0}.combat-grid{display:grid;grid-template-columns:1.3fr .7fr .8fr .8fr .8fr auto;gap:5px;align-items:end}.combat-grid input{padding:6px;font-size:12px}.combatant .small{font-size:10px;color:var(--muted);margin-top:5px}.remove{padding:6px 8px;color:#ff9a9f}@media(max-width:480px){.combat-grid{grid-template-columns:1fr 1fr 1fr}.combat-grid .name{grid-column:span 3}.combat-grid .remove{grid-column:span 3}}
 .stepper{display:flex;align-items:center;gap:6px}.stepper input{flex:1;text-align:center}.step{width:42px;height:40px;padding:0;font-size:23px;line-height:1;border-radius:9px;background:#29394a;border:1px solid #71849a;color:#fff;touch-action:manipulation}.step:active{background:#641e25}.formula details{border-top:1px solid var(--line);padding:7px 0}.formula summary{cursor:pointer;font-weight:850;color:#f1f5f9;font-size:12px}.formula ul{margin:6px 0 2px;padding-left:17px;color:#d4deea}.formula li{margin:4px 0}.formula .note{margin-top:5px}.combat-step{display:flex;gap:3px;align-items:center}.combat-step input{width:100%;text-align:center}.combat-step .step{width:30px;height:31px;font-size:19px;flex:none;padding:0}.buildstamp{position:fixed;right:9px;bottom:8px;padding:5px 9px;border:1px solid #536478;border-radius:999px;background:#0b1118ed;color:#d7e0eb;font-size:10px;font-weight:800;pointer-events:none}
+
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+.formula-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 8px}
+.formula-tab{flex:1 1 auto;min-width:72px;padding:9px 10px;font-size:11px;background:#202d3b;color:#c5d0dc;border:1px solid #536478;border-radius:8px}
+.formula-tab.active{background:#641e25;border:2px solid var(--red);color:#fff}
+.formula-pane{display:none;background:#0d151e;border:1px solid var(--line);border-radius:8px;padding:10px}
+.formula-pane.active{display:block}
+.formula-pane ul{margin:0;padding-left:18px;color:#e0e7ef}
+.formula-pane li{margin:0 0 8px;line-height:1.45}
+.formula-pane li:last-child{margin-bottom:2px}
+.formula-pane b{color:#fff}
+.formula-pane .note{border-top:1px solid #263545;padding-top:7px;margin-top:8px}
+.formula-source{margin-top:9px}
+.fate-note{margin-top:7px;padding:7px 8px;background:#0d151e;border:1px solid var(--line);border-radius:7px;line-height:1.4}
 </style></head><body><div class="wrap"><header><img class="mark" src="./icon.png" alt=""><div class="brand"><h1>SHADOWRUN 6 · WÜRFELTOOL</h1><div class="sub">Kompaktes Owlbear-Würfeltool</div></div></header>
 <nav class="tabs"><button class="tab active" id="diceTab">Würfeltool</button><button class="tab" id="initTab">Initiative</button></nav>
 <section id="diceView" class="panel"><h2>Würfelprobe</h2><div class="field"><label for="pool">Anzahl Würfel</label><div class="stepper"><button type="button" class="step" data-step="-1" data-target="pool" aria-label="Würfel reduzieren">−</button><input id="pool" type="number" min="0" max="100" value="10"><button type="button" class="step" data-step="1" data-target="pool" aria-label="Würfel erhöhen">+</button></div></div>
 <div class="section"><label><input id="edgeBefore" type="checkbox" style="width:auto;vertical-align:middle"> Edge vor dem Wurf ausgeben (Sechsen explodieren)</label><div class="note">Edge-Kosten vor dem Wurf selbst abziehen.</div></div>
-<div class="section grid2"><div><label>Schicksalswürfel</label><div class="row"><label><input type="radio" name="fate" value="0" checked style="width:auto"> 0</label><label><input type="radio" name="fate" value="1" style="width:auto"> 1</label><label><input type="radio" name="fate" value="2" style="width:auto"> 2</label><label><input type="radio" name="fate" value="3" style="width:auto"> 3</label></div></div><div><label>Schicksalswürfel verwenden</label><div class="row"><label><input type="radio" name="fatemode" value="add" checked style="width:auto"> Zusätzlich</label><label><input type="radio" name="fatemode" value="replace" style="width:auto"> Ersetzen</label></div></div></div>
-<div class="section formula"><h2>Würfelpool-Formeln · SR6</h2>
+<div class="section grid2"><div><label>Schicksalswürfel</label><div class="row"><label><input type="radio" name="fate" value="0" checked style="width:auto"> 0</label><label><input type="radio" name="fate" value="1" style="width:auto"> 1</label><label><input type="radio" name="fate" value="2" style="width:auto"> 2</label><label><input type="radio" name="fate" value="3" style="width:auto"> 3</label></div></div><div><label>Schicksalswürfel verwenden</label><div class="row"><label><input type="radio" name="fatemode" value="add" checked style="width:auto"> Zusätzlich</label><label><input type="radio" name="fatemode" value="replace" style="width:auto"> Ersetzen</label></div></div></div><div class="note fate-note">Schicksalswürfel: Eine 5 zählt als 3 Erfolge. Wird mindestens eine 1 gewürfelt, zählen die mit Schicksalswürfeln erzielten 5en nicht als Erfolge.</div>
+<button class="primary bigroll" id="roll">⚄ WÜRFELN</button>
+<div class="section"><h2>Ergebnis</h2><div id="hits" class="result">Noch nicht gewürfelt</div><div id="details" class="note"></div><div id="dice"></div><div class="section"><label for="edgeAfter">Edge ausgeben nach dem Ergebnis</label><select id="edgeAfter" style="width:100%;padding:8px;background:#0b1118;color:white;border:1px solid #526276;border-radius:7px"><option value="">Kein Edge-Boost</option><option value="reroll1">1 Edge · Einen Würfel neu würfeln</option><option value="plus1">2 Edge · Einen Würfel um +1 erhöhen</option><option value="success">3 Edge · Einen automatischen Erfolg kaufen</option><option value="rerollFails">4 Edge · Alle Würfel ohne Erfolg neu würfeln</option></select><div id="edgeNote" class="note">Edge-Kosten selbst abziehen. Ein Boost kann pro Wurf einmal angewendet werden.</div></div></div></section>
+<section id="initView" class="panel hidden"><div class="row between"><h2>Initiative</h2><button id="add">+ Combatant</button></div><div class="note">Initiativewert = Reaktion + Ergebnis der Initiativwürfel.</div><div id="combatants"></div><button class="primary bigroll" id="rollInit">⚄ INITIATIVE WÜRFELN</button><div id="initResult" class="section"></div></section><section class="panel formula" id="formulaReference"><h2>Würfelpool-Formeln · SR6</h2>
 <div class="note">Reine Regelhilfe – die passenden Werte selbst addieren und oben eintragen. Situations-, Ausrüstungs- und sonstige Regelmodifikatoren vorher berücksichtigen.</div>
-<details open><summary>Allgemein</summary><ul>
+<nav class="formula-tabs" aria-label="Würfelpool-Kategorien"><button type="button" class="formula-tab active" data-formula-tab="Allgemein">Allgemein</button><button type="button" class="formula-tab" data-formula-tab="Kampf">Kampf</button><button type="button" class="formula-tab" data-formula-tab="Rigger">Rigger</button><button type="button" class="formula-tab" data-formula-tab="Matrix">Matrix</button><button type="button" class="formula-tab" data-formula-tab="Magie">Magie</button></nav>
+<div class="formula-content"><div class="formula-pane active" data-formula-pane="Allgemein"><ul>
 <li><b>Standardprobe:</b> Fertigkeit + verknüpftes Attribut.</li>
 <li><b>Ungeübter Einsatz:</b> verknüpftes Attribut − 1 (nur wenn die Fertigkeit ungeübt eingesetzt werden darf).</li>
 <li><b>Attributsprobe:</b> zwei passende Attribute addieren; je nach Regel auch dasselbe Attribut zweimal.</li>
 <li><b>Vergleichende Probe:</b> beide Seiten bilden ihren jeweils angegebenen Pool getrennt.</li>
-</ul><div class="note">Grundregelwerk S. 36–40.</div></details>
-<details><summary>Kampf</summary><ul>
+</ul><div class="note">Grundregelwerk S. 36–40.</div></div><div class="formula-pane" data-formula-pane="Kampf"><ul>
 <li><b>Nahkampfangriff:</b> Nahkampf + Geschicklichkeit.</li>
 <li><b>Fernkampfangriff:</b> passende Waffenfertigkeit (z. B. Feuerwaffen) + Geschicklichkeit.</li>
 <li><b>Wurfwaffen / Bögen:</b> Athletik + Geschicklichkeit.</li>
 <li><b>Fahrzeugwaffe:</b> Mechanik + Logik.</li>
 <li><b>Verteidigung gegen Angriffe:</b> Reaktion + Intuition (ggf. zusätzliche regelbedingte Boni).</li>
 <li><b>Schadenswiderstand:</b> Konstitution + Panzerung (nach den jeweils geltenden Regeln).</li>
-</ul><div class="note">Grundregelwerk, Kapitel Kampf, insbesondere S. 107 ff. Die konkrete Angriffsart bestimmt den Pool.</div></details>
-<details><summary>Rigger</summary><ul>
+</ul><div class="note">Grundregelwerk, Kapitel Kampf, insbesondere S. 107 ff. Die konkrete Angriffsart bestimmt den Pool.</div></div><div class="formula-pane" data-formula-pane="Rigger"><ul>
 <li><b>Handlingprobe, manuell / AR:</b> Steuern + Reaktion.</li>
 <li><b>Handlingprobe, hineingesprungen (VR):</b> Steuern + Intuition (+ Stufe der Riggerkontrolle).</li>
 <li><b>Angriff mit Fahrzeug als Waffe, manuell / AR:</b> Steuern + Reaktion.</li>
@@ -32,24 +48,21 @@
 <li><b>Fahrzeugwaffe:</b> Mechanik + Logik; hineingesprungen ggf. Mechanik + Riggerkontrolle + Logik.</li>
 <li><b>Fahrzeug-Verteidigung:</b> Steuern + Reaktion (manuell / AR) bzw. Steuern + Intuition (VR).</li>
 <li><b>Fahrzeug-Angriffswert:</b> Steuern + Sensor; <b>Verteidigungswert:</b> Steuern + Panzerung.</li>
-</ul><div class="note">Grundregelwerk S. 196–201 und Tabelle S. 330. Riggerkontrollboni nur dort addieren, wo angegeben.</div></details>
-<details><summary>Matrix</summary><ul>
+</ul><div class="note">Grundregelwerk S. 196–201 und Tabelle S. 330. Riggerkontrollboni nur dort addieren, wo angegeben.</div></div><div class="formula-pane" data-formula-pane="Matrix"><ul>
 <li><b>Legale Matrixproben (allgemein):</b> Elektronik + Logik.</li>
 <li><b>Illegale Matrixproben (allgemein):</b> Cracken + Logik.</li>
 <li><b>Matrixkampf – Angriffswert:</b> Angriff + Schleicher.</li>
 <li><b>Matrixkampf – Verteidigungswert:</b> Datenverarbeitung + Firewall.</li>
 <li><b>Matrixhandlungen:</b> immer den bei der konkreten Handlung angegebenen Pool verwenden; einzelne Handlungen können abweichen.</li>
-</ul><div class="note">Grundregelwerk S. 175–185.</div></details>
-<details><summary>Magie</summary><ul>
+</ul><div class="note">Grundregelwerk S. 175–185.</div></div><div class="formula-pane" data-formula-pane="Magie"><ul>
 <li><b>Zauber wirken:</b> Hexerei + Magie.</li>
 <li><b>Zauber bannen:</b> Hexerei + Magie gegen den Entzug des gegnerischen Zaubers × 2.</li>
 <li><b>Astralkampf, waffenlos:</b> Astral + Willenskraft.</li>
 <li><b>Astralkampf mit Waffenfokus:</b> Nahkampf + Willenskraft.</li>
 <li><b>Beschwören / Verbannen:</b> jeweils den bei der konkreten Handlung genannten Fertigkeits- und Attributspool verwenden.</li>
-</ul><div class="note">Grundregelwerk S. 132–139 und S. 162–163. Zauberproben werden ausdrücklich mit Hexerei + Magie abgelegt.</div></details>
-<div class="note">Schicksalswürfel: Eine 5 zählt als 3 Erfolge. Wird mindestens eine 1 gewürfelt, zählen die mit Schicksalswürfeln erzielten 5en nicht als Erfolge.</div></div><button class="primary bigroll" id="roll">⚄ WÜRFELN</button>
-<div class="section"><h2>Ergebnis</h2><div id="hits" class="result">Noch nicht gewürfelt</div><div id="details" class="note"></div><div id="dice"></div><div class="section"><label for="edgeAfter">Edge ausgeben nach dem Ergebnis</label><select id="edgeAfter" style="width:100%;padding:8px;background:#0b1118;color:white;border:1px solid #526276;border-radius:7px"><option value="">Kein Edge-Boost</option><option value="reroll1">1 Edge · Einen Würfel neu würfeln</option><option value="plus1">2 Edge · Einen Würfel um +1 erhöhen</option><option value="success">3 Edge · Einen automatischen Erfolg kaufen</option><option value="rerollFails">4 Edge · Alle Würfel ohne Erfolg neu würfeln</option></select><div id="edgeNote" class="note">Edge-Kosten selbst abziehen. Ein Boost kann pro Wurf einmal angewendet werden.</div></div></div></section>
-<section id="initView" class="panel hidden"><div class="row between"><h2>Initiative</h2><button id="add">+ Combatant</button></div><div class="note">Initiativewert = Reaktion + Ergebnis der Initiativwürfel.</div><div id="combatants"></div><button class="primary bigroll" id="rollInit">⚄ INITIATIVE WÜRFELN</button><div id="initResult" class="section"></div></section></div><div class="buildstamp">Owlbear Würfeltool <strong>0.9</strong></div>
+</ul><div class="note">Grundregelwerk S. 132–139 und S. 162–163. Zauberproben werden ausdrücklich mit Hexerei + Magie abgelegt.</div></div></div>
+<div class="note formula-source">Quelle: Shadowrun 6 – Grundregelwerk. Bei konkreten Handlungen gelten die jeweils angegebenen Probenpools.</div>
+</section></div><div class="buildstamp">Owlbear Würfeltool <strong>0.9</strong></div>
 <script>
 const $=id=>document.getElementById(id);let last=null,boostUsed=false,combatants=[];
 function rollDie(){return Math.floor(Math.random()*6)+1}
@@ -58,6 +71,7 @@ function fateRoll(n){return Array.from({length:n},rollDie)}
 function calc(r){let hits=r.dice.filter(x=>x>=5).length+r.fate.filter(x=>x===5).length*3;if(r.fate.includes(1))hits-=r.dice.filter(x=>x===5).length;let ones=r.dice.filter(x=>x===1).length+r.fate.filter(x=>x===1).length;let total=r.dice.length+r.fate.length;return {hits:Math.max(0,hits),ones,glitch:total>0&&ones>total/2}}
 function showResult(){let r=last, c=calc(r);$('hits').textContent=c.hits+' Erfolge'+(c.glitch?(c.hits===0?' · Kritischer Patzer':' · Patzer'):'');$('details').textContent=r.dice.length+' normale W6 · '+r.fate.length+' Schicksalswürfel'+(r.edge?' · Edge vorab: Sechsen explodierten':'');$('dice').replaceChildren();r.dice.forEach(x=>{let s=document.createElement('span');s.className='die'+(x>=5?' hit':'')+(x===1&&c.glitch?' one':'');s.textContent=x;$('dice').append(s)});r.fate.forEach(x=>{let s=document.createElement('span');s.className='die fate'+(x===1?' one':'');s.textContent=x;$('dice').append(s)})}
 document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{let el=$(b.dataset.target);let min=Number(el.min)||0,max=Number(el.max)||100;el.value=Math.max(min,Math.min(max,(Number(el.value)||0)+Number(b.dataset.step)));});
+document.querySelectorAll('[data-formula-tab]').forEach(tab=>tab.onclick=()=>{let name=tab.dataset.formulaTab;document.querySelectorAll('[data-formula-tab]').forEach(t=>t.classList.toggle('active',t===tab));document.querySelectorAll('[data-formula-pane]').forEach(p=>p.classList.toggle('active',p.dataset.formulaPane===name));});
 $('roll').onclick=()=>{let n=Math.max(0,Math.min(100,Number($('pool').value)||0)),f=Number(document.querySelector('input[name=fate]:checked').value),mode=document.querySelector('input[name=fatemode]:checked').value;let normal=mode==='replace'?Math.max(0,n-f):n;last={dice:rollPool(normal,$('edgeBefore').checked),fate:fateRoll(f),edge:$('edgeBefore').checked};boostUsed=false;$('edgeAfter').disabled=false;$('edgeAfter').value='';$('edgeNote').textContent='Edge-Kosten selbst abziehen. Ein Boost kann pro Wurf einmal angewendet werden.';showResult()};
 $('edgeAfter').onchange=()=>{if(!last||!$('edgeAfter').value)return;if(boostUsed){$('edgeNote').textContent='Für diesen Wurf wurde bereits ein Edge-Boost verwendet.';$('edgeAfter').value='';return}let r=last,kind=$('edgeAfter').value;if(kind==='reroll1'){if(!r.dice.length){$('edgeNote').textContent='Kein normaler Würfel vorhanden.';$('edgeAfter').value='';return}let i=r.dice.indexOf(Math.min(...r.dice));r.dice[i]=rollDie()}
 if(kind==='plus1'){let i=r.dice.findIndex(x=>x===4);if(i<0)i=r.dice.findIndex(x=>x<5);if(i<0){$('edgeNote').textContent='Kein Würfel kann erhöht werden.';$('edgeAfter').value='';return}r.dice[i]=Math.min(6,r.dice[i]+1)}
