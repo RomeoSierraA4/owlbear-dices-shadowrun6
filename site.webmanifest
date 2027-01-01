@@ -1,0 +1,9 @@
+{
+  "name": "Shadowrun 6 Würfeltool",
+  "short_name": "SR6 Würfeltool",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#080d16",
+  "theme_color": "#080d16",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
